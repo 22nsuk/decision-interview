@@ -21,6 +21,16 @@ the evaluation schema and related invariants; the tests check that malformed
 inputs are rejected and supported inputs remain accepted. The explicit warning
 options reject omitted text encodings instead of relying on a UTF-8 default.
 
+The [CLI regression cases](../tests/fixtures/validator/expectations.json) specify
+an exit code and diagnostic fragments for each input. Each run uses the shipped
+schema and a minimal valid pair of files. To add a case, place the raw replacement
+file under `tests/fixtures/validator/cases/` or `metadata/` and reference it with
+the corresponding manifest key. Omitted inputs use `valid.json` and `valid.yaml`.
+Keep malformed syntax and duplicate keys as written so the CLI sees the original
+bytes. Successful cases expect exit 0 and empty stderr. For a failure, record
+exit 1 and short fragments identifying the reason and target on one stderr line.
+Unit tests cover additional input combinations.
+
 The [validation workflow](../.github/workflows/validate.yml) runs structure
 checks on Ubuntu and Windows. It records the Python encoding environment and
 disables Python's UTF-8 mode for those checks, so Windows can expose dependence

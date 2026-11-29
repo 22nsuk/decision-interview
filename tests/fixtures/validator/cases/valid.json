@@ -1,0 +1,15 @@
+{
+  "$schema": "./cases.schema.json",
+  "schema_version": 2,
+  "purpose": "Validator fixture.",
+  "cases": [
+    {
+      "id": "sample",
+      "kind": "application",
+      "hosts": ["codex-explicit"],
+      "user_messages": ["$decision-interview 계획을 검토해줘."],
+      "expected_properties": ["Ask a question."],
+      "required_evidence": "A reply."
+    }
+  ]
+}

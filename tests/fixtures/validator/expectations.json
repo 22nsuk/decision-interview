@@ -1,0 +1,71 @@
+{
+  "valid": {
+    "exit_code": 0,
+    "stderr_contains": []
+  },
+  "malformed-json": {
+    "cases": "malformed.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals:", "line 1"]
+  },
+  "duplicate-json-key": {
+    "cases": "duplicate-key.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals:", "duplicate object key", "kind"]
+  },
+  "malformed-yaml": {
+    "metadata": "malformed.yaml",
+    "exit_code": 1,
+    "stderr_contains": ["agents/openai.yaml:", "parsing"]
+  },
+  "duplicate-yaml-key": {
+    "metadata": "duplicate-key.yaml",
+    "exit_code": 1,
+    "stderr_contains": ["agents/openai.yaml:", "duplicate metadata key", "policy"]
+  },
+  "unexpected-case-field": {
+    "cases": "unknown-field.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:cases.0:", "independent_variant"]
+  },
+  "duplicate-case-id": {
+    "cases": "duplicate-id.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:", "duplicate case id", "sample"]
+  },
+  "routing-hint": {
+    "cases": "routing-hint.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:sample:user_messages[1]", "skill name"]
+  },
+  "missing-reset-invocation": {
+    "cases": "reset-invocation.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:sample:user_messages[2]", "$decision-interview"]
+  },
+  "reset-beyond-last-message": {
+    "cases": "reset-range.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:sample:", "session_reset exceeds message count"]
+  },
+  "case-insensitive-file-alias": {
+    "cases": "file-alias.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:sample:", "conflicts with", "자료/Notes.txt", "자료/notes.txt"]
+  },
+  "file-also-used-as-directory": {
+    "cases": "file-as-directory.json",
+    "exit_code": 1,
+    "stderr_contains": ["evals/cases.json:sample:", "also a directory", "Notes", "notes/day.txt"]
+  },
+  "implicit-invocation-policy": {
+    "metadata": "wrong-policy.yaml",
+    "exit_code": 1,
+    "stderr_contains": ["agents/openai.yaml:policy.allow_implicit_invocation", "expected"]
+  },
+  "invalid-default-prompt": {
+    "metadata": "wrong-prompt.yaml",
+    "exit_code": 1,
+    "stderr_contains": ["agents/openai.yaml:interface.default_prompt", "$decision-interview-extra"]
+  }
+}

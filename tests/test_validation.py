@@ -4,10 +4,6 @@ from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
-import shutil
-import subprocess
-import sys
-from tempfile import TemporaryDirectory
 import unittest
 
 
@@ -38,10 +34,6 @@ class ValidationTests(unittest.TestCase):
                 case.pop(key, None)
         self.assertEqual([], self.errors())
 
-    def test_unknown_case_fields_are_rejected(self):
-        self.data["cases"][0]["independent_variant"] = "unscored task"
-        self.assertTrue(self.errors())
-
     def test_required_host_and_unknown_host_are_rejected(self):
         case = self.data["cases"][0]
         case.pop("hosts")
@@ -54,10 +46,6 @@ class ValidationTests(unittest.TestCase):
         case["kind"] = "activation-negative"
         case["hosts"] = ["codex-explicit"]
         self.assertTrue(self.errors())
-
-    def test_duplicate_ids_are_rejected(self):
-        self.data["cases"].append(deepcopy(self.data["cases"][0]))
-        self.assertTrue(any("duplicate case id" in e for e in validation.case_errors(self.data)))
 
     def test_routing_inputs_cannot_hint_at_the_skill(self):
         for kind in ("activation-positive", "activation-negative", "policy-routing"):
@@ -118,11 +106,6 @@ class ValidationTests(unittest.TestCase):
         case["workspace_files"] = {"notes/a.txt": "", "notes/b.txt": "", "notebook": "", "note": ""}
         self.assertEqual([], list(validation.case_errors(self.data)))
 
-    def test_reset_requires_an_existing_next_message(self):
-        case = next(c for c in self.data["cases"] if "session_reset" in c)
-        case["session_reset"]["before_message"] = len(case["user_messages"]) + 1
-        self.assertTrue(any("exceeds message count" in e for e in validation.case_errors(self.data)))
-
     def test_metadata_rejects_wrong_policy_and_missing_invocation(self):
         metadata = {
             "interface": {
@@ -142,34 +125,6 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(prompt=prompt):
                 metadata["interface"]["default_prompt"] = prompt
                 self.assertTrue(list(validation.schema_errors(metadata, validation.METADATA_SCHEMA, "meta")))
-
-    def test_cli_reports_malformed_inputs_and_returns_nonzero(self):
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ("scripts/validate.py", "evals/cases.schema.json",
-                         "skills/decision-interview/agents/openai.yaml"):
-                target = root / name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / name, target)
-            cases_file = root / "evals/cases.json"
-            cases_file.write_text(json.dumps(self.data), encoding="utf-8")
-            command = [sys.executable, str(root / "scripts/validate.py")]
-            valid = subprocess.run(command, capture_output=True, timeout=15)
-            self.assertEqual(0, valid.returncode, valid.stderr)
-            for content in ("{", '{"cases": [], "cases": []}'):
-                with self.subTest(content=content):
-                    cases_file.write_text(content, encoding="utf-8")
-                    result = subprocess.run(command, capture_output=True, timeout=15)
-                    self.assertNotEqual(0, result.returncode)
-                    self.assertIn(b"evals:", result.stderr)
-            cases_file.write_text(json.dumps(self.data), encoding="utf-8")
-            metadata = root / "skills/decision-interview/agents/openai.yaml"
-            for content in ("interface: [", "policy: {}\npolicy: {}\n"):
-                with self.subTest(content=content):
-                    metadata.write_text(content, encoding="utf-8")
-                    result = subprocess.run(command, capture_output=True, timeout=15)
-                    self.assertNotEqual(0, result.returncode)
-                    self.assertIn(b"agents/openai.yaml:", result.stderr)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — File-based validator regressions
+
+- Run the Python validator CLI on raw JSON and YAML fixtures and check the expected exit code and diagnostic. Keep unit coverage for rule combinations and the separate `skills-ref` package check.
+
 ## 2026-11-23 — Waiting for answers and developing a concrete plan
 
 - Keep a question pending across delays. Use a chat question when the host's choice UI expires or its waiting behavior is unknown.
