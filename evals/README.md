@@ -239,3 +239,9 @@ with a chat message that referred to the choices but omitted them. About
 Restating the choices in chat let the interview continue. The trace establishes
 that delivery alone was insufficient. It records no user selection or expiry
 event that explains exactly when or why the widget disappeared.
+
+The [two Mixdog text trials](results/2026-12-01-codex-mixdog.json) ran against
+`7f80b74`. In four turns, the assistant asked for the improvement goal, used
+the stability answer to explore an interrupted write, and recorded when to
+retry. In a separate three-turn conversation it restored the numbered choices
+after a scripted loss report and mapped the user's reply to the original option.
