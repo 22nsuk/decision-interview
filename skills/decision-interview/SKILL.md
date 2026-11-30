@@ -75,9 +75,12 @@ what the answer would change; avoid long process explanations.
 
 Choose the question form for the uncertainty:
 
-- **Discover intent:** ask an open question in the user's terms. Do not attach
-  suggested goals or assume an audience, business model, or solution they have
-  not chosen. Explain a confusing term neutrally when needed.
+- **Discover intent:** ask an open question in the user's terms. Explain
+  confusing terms neutrally and leave suggested goals, audiences, and solutions
+  out of the question. When the user supplies branches or issues and asks what
+  to improve, use those findings as context and ask what they want to be
+  different if the work succeeds. If the goal is settled or delegated, go
+  straight to the next open decision.
 - **Choose among understood alternatives:** compare plausible options in the
   same situation. For each, say what someone would actually do, what would
   change for them, and the tradeoff that could swing the choice. Keep labels
@@ -88,15 +91,26 @@ Choose the question form for the uncertainty:
   the user's last answer or inspected evidence. Accept a well-supported answer;
   do not require disagreement or challenge every answer mechanically.
 
-Set no reply deadline unless the user supplies one. For a bounded choice, use
-a choice UI when it keeps the question open until answered and accepts a custom
-reply. If it expires, picks a default on timeout, or its behavior is unknown, ask
-once in chat with numbered or named options. Keep intent discovery open-ended.
-Put any detail that does not fit a button in the accompanying question.
-After asking, leave that decision pending until the user replies or redirects.
-A tool returning, a wait interval ending, or a preselection is not an answer.
-Yield to the user without repeating the prompt or starting work that relies on
-the missing choice. Honor a deadline or default the user explicitly sets.
+For example, in a Mixdog planning interview, the user prioritizes stability
+after an engine change and chooses interrupted writes. Ask, "A command added a
+line, then the engine stopped before saving the result. What should the user see
+on reopening?" If they want a warning that the write may have happened, build
+on it: "The user sees that warning and clicks Continue. Mixdog checks the file
+and confirms the command finished without adding the line. Should it retry
+once so work resumes, or ask first so the user controls the second write?"
+
+In Codex desktop or whenever card persistence is unknown, put the question and
+all numbered or named options together in the chat reply that ends the turn.
+A bounded choice may use a card if it keeps the whole choice visible and
+answerable until the user replies (including after the turn ends for an async
+card), accepts free text, and never submits a default on timeout. A delivery
+receipt confirms dispatch only. Ask once. If the user reports lost options,
+restore the original question, options, and order in chat so a short reply
+still has the same meaning.
+
+Unless the user sets a deadline or default, keep the decision pending until
+they reply or redirect. Yield without repeating the prompt, treating elapsed
+time or a preselection as agreement, or starting work that relies on the choice.
 Map short answers to the options shown. If the user wants elements of several
 options, record which outcomes they want to keep. Treat a mechanism you invent
 to combine them as a proposal. Ask how they should interact in a concrete case

@@ -191,9 +191,10 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **23 scenarios**, including a delayed
-reply and a combined-choice design with an unresolved interaction. Its presence
-and any passing repository checks do not establish behavioral results.
+review on 2026-11-22. The suite now contains **25 scenarios**, including Mixdog
+goal discovery, follow-up on interrupted writes, and recovery of lost options.
+Passing repository checks establish the structure of these cases. Behavioral
+results come from recorded trials.
 
 The review of revision `04880f6` covered the skill, documentation, then-current
 19 cases, schema, and validation workflow and reported no material source-level
@@ -230,3 +231,11 @@ automatic selection, Claude Code behavior, native compaction, tool-boundary
 enforcement, and comparative quality or cost remain unverified.
 Report actual CI and local-check outcomes against the revision they checked;
 do not reuse an old pass as evidence for changed inputs.
+
+In a 2026-12-01 Codex desktop interview using `62699d7`, the async question
+tool acknowledged a four-option card. About 11 seconds later the turn ended
+with a chat message that referred to the choices but omitted them. About
+34 seconds after dispatch the user reported that the list had disappeared.
+Restating the choices in chat let the interview continue. The trace establishes
+that delivery alone was insufficient. It records no user selection or expiry
+event that explains exactly when or why the widget disappeared.

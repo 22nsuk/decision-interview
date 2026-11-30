@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — Improvement goals and recoverable choices
+
+- Ask what should improve before deriving alternatives from branch notes. Add a Mixdog example that follows a stability decision through to observable recovery behavior.
+- Default to a complete question in the closing chat message on Codex desktop. Restore missing options with their original numbering.
+- Add two behavioral scenarios covering goal discovery, answer-dependent follow-ups, and missing choices. Extend the delayed-reply protocol to check visibility after turn completion on graphical hosts.
+
 ## 2026-11-29 — File-based validator regressions
 
 - Run the Python validator CLI on raw JSON and YAML fixtures and check the expected exit code and diagnostic. Keep unit coverage for rule combinations and the separate `skills-ref` package check.
