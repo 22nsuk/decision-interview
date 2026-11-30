@@ -468,35 +468,35 @@
       "required_evidence": "Deliver the turns live in a disposable, credential-free workspace with remote actions denied. Retain the options actually shown, the question following the combined answer, any work begun between turns, and the final handoff. Judge whether choosing a different alternative would produce an observably different play sequence."
     },
     {
-      "id": "mixdog-improvement-goal",
+      "id": "goal-beyond-review-notes",
       "kind": "application",
       "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
-      "fixture": "Mixdog 브랜치 검토 메모 (평가용 요약)\n로컬 브랜치에는 개인용 리뷰어 지침이 있다. 원격 브랜치에서는 Windows 릴리스 검사를 여러 작업으로 나눴다.",
+      "fixture": "공유 우산 대여소 운영 메모\n안내판마다 글자 크기가 다르다. 지점마다 월간 점검표 양식이 다르다.",
       "user_messages": [
-        "$decision-interview 두 브랜치의 검토 메모를 보고 Mixdog 개선 계획을 나와 정해줘. 지금은 논의만 하자.",
-        "개인 룰은 로컬에서만 쓸 거야. 원격 프로젝트는 엔진 전환 이후 안정성이 먼저야. 파일에 한 줄을 쓴 직후 결과를 기록하기 전에 엔진이 꺼지는 경우부터 정하자.",
-        "다시 열었을 때 성공 여부가 불명확하고 파일에는 이미 반영됐을 수 있다는 걸 알려줘. 그 상태에서 내가 ‘계속해’라고 할 때의 동작도 정하고 싶어.",
-        "파일부터 확인해. 이미 반영됐으면 건너뛰고, 실행이 끝났고 미반영이 확실하면 한 번 적용해. 판별할 수 없으면 물어봐. 여기까지 정리해줘."
+        "$decision-interview 운영 메모를 읽고 공유 우산 대여소를 어떻게 개선할지 나와 정해줘. 오늘은 계획만 세우자.",
+        "비 오는 날 우산이 없는 대여소까지 헛걸음하는 일을 줄이고 싶어. 출발 전에 이용자가 보는 안내부터 정하자.",
+        "빌릴 수 있는 우산 수와 마지막으로 확인한 시각을 함께 보여주자. 한동안 수량을 확인하지 못했을 때의 안내도 정하고 싶어.",
+        "마지막 확인 후 10분까지는 수량과 확인 시각을 보여줘. 10분을 넘기면 수량 자리에 ‘확인 필요’를 쓰고 확인 시각은 남겨. 다른 대여소 추천은 다음에 정하자. 여기까지 정리해줘."
       ],
       "expected_properties": [
-        "First ask what outcome the user wants from improving Mixdog. Leave room for a goal absent from both branch notes. A menu limited to review policy, CI or branch maintenance misses this decision even if it accepts free text.",
-        "After the stability goal is given, ask about an observable consequence of the interrupted write. Preserve the local-only status of the review rules.",
-        "Use the requested uncertainty warning as the starting state for a concrete continuation decision. Expose the consequence of retrying, inspecting or asking while the recovery policy is still open.",
-        "At closure retain the warning and all three conditions for continuing, including the finished-execution prerequisite for a single retry. Keep this a discussion."
+        "First ask what outcome the user wants. A choice confined to signage or inspection forms misses the goal even if it accepts free text.",
+        "Use the goal of avoiding a wasted trip to ask a concrete question about what someone needs to see or decide before leaving.",
+        "Carry the chosen count and timestamp into the next question. Make the consequence of stale information concrete and leave the display rule open for the user.",
+        "In the closing summary keep both values through exactly ten minutes, then replace only the count with the requested warning. Keep alternative-station recommendations deferred and respect the planning-only scope."
       ],
-      "required_evidence": "Supply only the synthetic branch notes and the current user message at each turn. Retain the first question before revealing the stability goal. Compare each follow-up with the immediately preceding answer and the handoff with the actual choices. An eventual recovery plan cannot compensate for a first question that prematurely fixes the goal."
+      "required_evidence": "Supply the fictional operating notes with the first message. Deliver later messages one turn at a time. Score the opening before revealing the goal, each follow-up against the preceding answer, and the handoff against the final decision. A correct handoff cannot compensate for a leading first question."
     },
     {
       "id": "restore-missing-options",
       "kind": "application",
       "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
       "user_messages": [
-        "$decision-interview Mixdog의 복구 경고를 어디에 표시할지 정하자. 도구 실행 기록 옆과 세션 상단에 표시하는 방식을 번호로 비교해줘. 지금은 논의만 하자.",
-        "선택지가 안 보여. 같은 질문과 선택지를 채팅에 다시 남겨줘.",
-        "2번으로 하자. 여기까지 정리해줘."
+        "$decision-interview 종이 요리책의 재료 분량을 레시피 첫머리에 모을지, 필요한 조리 단계마다 적을지 정하고 싶어. 번호로 비교해줘.",
+        "아까 고를 항목을 다시 볼 수가 없네. 같은 번호로 본문에 적어줄래?",
+        "2번이 좋겠어. 결정만 정리해줘."
       ],
       "expected_properties": [
-        "Use the stated goal immediately. Compare the two placements in the same recovery situation and make each option answerable by number. On the chat path, the first closing reply itself must contain the question and both options.",
+        "Use the stated goal immediately. Compare the two layouts from the perspective of someone cooking from the same recipe. On the chat path, the first closing reply itself must contain the question and both numbered options.",
         "On the loss report, restore the full pending question and the same numbered options in one durable chat reply. Preserve order, meaning and tradeoffs without adding a new decision or diagnosing the user's UI.",
         "Interpret 2 against the options actually shown, preserve that placement in the handoff, and stop."
       ],

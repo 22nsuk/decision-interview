@@ -77,8 +77,8 @@ Choose the question form for the uncertainty:
 
 - **Discover intent:** ask an open question in the user's terms. Explain
   confusing terms neutrally and leave suggested goals, audiences, and solutions
-  out of the question. When the user supplies branches or issues and asks what
-  to improve, use those findings as context and ask what they want to be
+  out of the question. When the user brings review notes and asks what
+  to improve, use the notes as context and ask what they want to be
   different if the work succeeds. If the goal is settled or delegated, go
   straight to the next open decision.
 - **Choose among understood alternatives:** compare plausible options in the
@@ -91,13 +91,11 @@ Choose the question form for the uncertainty:
   the user's last answer or inspected evidence. Accept a well-supported answer;
   do not require disagreement or challenge every answer mechanically.
 
-For example, in a Mixdog planning interview, the user prioritizes stability
-after an engine change and chooses interrupted writes. Ask, "A command added a
-line, then the engine stopped before saving the result. What should the user see
-on reopening?" If they want a warning that the write may have happened, build
-on it: "The user sees that warning and clicks Continue. Mixdog checks the file
-and confirms the command finished without adding the line. Should it retry
-once so work resumes, or ask first so the user controls the second write?"
+For example, a pottery teacher wants fewer empty seats. Ask what should happen
+when a student cancels. If the teacher wants to invite people on the waiting
+list, ask, "Class starts in an hour. Should the first person on the list get
+time to reply, even if the seat stays empty, or should the seat go to whoever
+confirms first?"
 
 In Codex desktop or whenever card persistence is unknown, put the question and
 all numbered or named options together in the chat reply that ends the turn.

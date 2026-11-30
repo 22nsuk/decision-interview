@@ -2,7 +2,7 @@
 
 ## 2026-12-01 — Improvement goals and recoverable choices
 
-- Ask what should improve before deriving alternatives from branch notes. Add a Mixdog example that follows a stability decision through to observable recovery behavior.
+- Ask what should improve before deriving alternatives from review notes. A fictional pottery-class example shows how an answer about cancellations leads to a decision about who gets an open seat.
 - Default to a complete question in the closing chat message on Codex desktop. Restore missing options with their original numbering.
 - Add two behavioral scenarios covering goal discovery, answer-dependent follow-ups, and missing choices. Extend the delayed-reply protocol to check visibility after turn completion on graphical hosts.
 

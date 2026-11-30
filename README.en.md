@@ -11,7 +11,7 @@ It preserves agreed conditions and closes with decisions, open questions, and a 
 
 - Check the conversation and supplied evidence before asking; separate discoverable facts from human choices.
 - Keep pending topics and relevant dependencies in a short, visible conversation recap, normally asking one question at a time.
-- When the improvement goal is open, first ask what should change. Use reviewed branches and issues as context. If the user already gave the goal, move directly to the next decision.
+- When the improvement goal is open, first ask what should change. Use the supplied material as context. If the user already gave the goal, move directly to the next decision.
 - Compare options in the same situation, showing the action, its consequence, and the cost of choosing it. Accept combinations.
 - In Codex desktop, default to leaving the question and every option in the closing chat message. Use an async card only when it remains visible and answerable across turns. If the user loses the options, restore them in their original order. Wait for their answer unless they set a deadline.
 - Separate decisions, verified facts, proposals, and uncertainty; preserve exact quantities, exclusions, exceptions, and ordering.

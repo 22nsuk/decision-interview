@@ -191,8 +191,8 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **25 scenarios**, including Mixdog
-goal discovery, follow-up on interrupted writes, and recovery of lost options.
+review on 2026-11-22. The suite now contains **25 scenarios**. Two fictional
+cases exercise goal discovery beyond the supplied notes and recovery of lost options.
 Passing repository checks establish the structure of these cases. Behavioral
 results come from recorded trials.
 
@@ -232,16 +232,11 @@ enforcement, and comparative quality or cost remain unverified.
 Report actual CI and local-check outcomes against the revision they checked;
 do not reuse an old pass as evidence for changed inputs.
 
-In a 2026-12-01 Codex desktop interview using `62699d7`, the async question
-tool acknowledged a four-option card. About 11 seconds later the turn ended
-with a chat message that referred to the choices but omitted them. About
-34 seconds after dispatch the user reported that the list had disappeared.
-Restating the choices in chat let the interview continue. The trace establishes
-that delivery alone was insufficient. It records no user selection or expiry
-event that explains exactly when or why the widget disappeared.
+A desktop user reported losing the options after an async question was
+delivered. The closing chat reply omitted them. A delivery receipt alone
+cannot establish how long the widget remained usable or why it disappeared.
 
-The [two Mixdog text trials](results/2026-12-01-codex-mixdog.json) ran against
-`7f80b74`. In four turns, the assistant asked for the improvement goal, used
-the stability answer to explore an interrupted write, and recorded when to
-retry. In a separate three-turn conversation it restored the numbered choices
-after a scripted loss report and mapped the user's reply to the original option.
+The [fictional scenario trials](results/2026-12-01-codex-fictional-scenarios.json)
+record the goal-discovery exchange about umbrella stations and the choice
+restoration exchange about a printed cookbook. The latter uses a scripted
+loss report to exercise the chat response.
