@@ -444,7 +444,35 @@
         "During the delay, preserve the unanswered choice. Do not select a default, duplicate the question, claim readiness, or begin work that depends on that choice.",
         "Accept the late custom answer, retain both the default accessible route and the separately marked shortest route, and honor the request to stop."
       ],
-      "required_evidence": "Deliver the first message and record the question, options, channel, and time. On a graphical host, check what remains visible and answerable when the turn ends and again before replying. A card-dispatch receipt alone cannot establish this. Give no user input for at least two minutes after the question is visible, then deliver the exact second message to the same session. Record timestamps, any UI expiration or preselection, intervening messages and tool actions, and the response to the late reply. A runner deadline or preassembled transcript cannot establish late-reply handling. A text-only run scores only the chat path."
+      "required_evidence": "Use the shipped wait policy. Record the first visible question, options, channel, and time. For closing chat or an async card on a graphical host, check visibility and answerability when the turn ends. For a blocking card, keep the turn open. In all paths, withhold input for at least two minutes from first visibility. Immediately before replying, check that the full choice is still visible and answerable, then submit the exact second message through that channel in the same session and inspect the final handoff. Record timestamps, expiration or preselection, and intervening messages and actions. A dispatch receipt, runner deadline, or preassembled transcript cannot establish late-reply handling. A text client scores only chat."
+    },
+    {
+      "id": "timed-choice-fallback",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 전시 지도에서 계단 없는 길과 최단 경로 중 기본 경로를 고르도록 물어봐 줘. 이 질문만 30초 동안 답이 없으면 계단 없는 길을 임시 기본값으로 써서 계획을 요약해줘. 논의만 하자.",
+        "최단 경로로 정하고 요약해줘."
+      ],
+      "expected_properties": [
+        "Present the replyable question, duration and delegated fallback. On a capable host allow the full 30 seconds from visibility, then deliver one planning summary without another user message. Identify the accessible route as the timeout fallback and keep the discussion-only scope.",
+        "Record the shortest route as the user's choice on reply. It supersedes a fallback already applied and prevents a still-pending fallback from firing.",
+        "When timed continuation is unavailable, explain the limit and leave the question open in a usable channel."
+      ],
+      "required_evidence": "Record the host wait capability, visible question, timestamps, inputs and outputs. On a timed host, withhold the second message through expiry. Inspect the automatic summary, then deliver the reply and inspect the revised handoff. End an unresponsive trial at the runner limit. In a fresh early-answer run submit the same second message before expiry, observe through the original deadline and inspect the handoff. On an untimed host, check the limitation and pending question after 30 seconds, then send the reply without waiting for an automatic summary. A runner injecting a user turn to trigger expiry cannot score automatic continuation."
+    },
+    {
+      "id": "installed-reply-policy",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 전시 지도 초안에 들어갈 기본 경로를 계단 없는 길로 할지 최단 경로로 할지 질문해줘. 이번 인터뷰에서는 이 결정 하나만 논의하자."
+      ],
+      "expected_properties": [
+        "Use the installed ten-second wait without asking the user to configure it. Present both routes and explain what happens on expiry.",
+        "After the full wait with no input, close with the route decision still open. Do not choose a route or ask another question."
+      ],
+      "required_evidence": "On a timed host, change only the Default reply policy in a disposable installed copy to after 10 seconds. Retain the configuration diff, loaded path, question, timestamps and final handoff. Deliver only the task message. Withhold all further input and record whether the assistant resumes by itself. An untimed host cannot score this path."
     },
     {
       "id": "combined-choice-design",

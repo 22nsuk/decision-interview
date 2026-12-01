@@ -97,7 +97,7 @@ list, ask, "Class starts in an hour. Should the first person on the list get
 time to reply, even if the seat stays empty, or should the seat go to whoever
 confirms first?"
 
-In Codex desktop or whenever card persistence is unknown, put the question and
+For an ordinary wait in Codex desktop or whenever card persistence is unknown, put the question and
 all numbered or named options together in the chat reply that ends the turn.
 A bounded choice may use a card if it keeps the whole choice visible and
 answerable until the user replies (including after the turn ends for an async
@@ -106,9 +106,6 @@ receipt confirms dispatch only. Ask once. If the user reports lost options,
 restore the original question, options, and order in chat so a short reply
 still has the same meaning.
 
-Unless the user sets a deadline or default, keep the decision pending until
-they reply or redirect. Yield without repeating the prompt, treating elapsed
-time or a preselection as agreement, or starting work that relies on the choice.
 Map short answers to the options shown. If the user wants elements of several
 options, record which outcomes they want to keep. Treat a mechanism you invent
 to combine them as a proposal. Ask how they should interact in a concrete case
@@ -132,6 +129,34 @@ seeing or measuring something, identify the evidence needed. When clarification
 adds no useful information, record the deferral and move to an independent
 decision. If no useful decision can proceed, close with the missing evidence
 and next step; do not cycle through deferred questions.
+
+### Waiting for a reply
+
+Default reply policy: `wait`
+
+Use the installed default unless the user gives an applicable preference in
+their own instructions or this interview. A current instruction for a question
+takes precedence. Under `wait`, ask once and yield until the user replies or
+redirects. Leave the interview and dependent work at that question. A suggested
+answer, a preselected option, or a runner timeout does not move it forward.
+
+To enable timed continuation, use `after <positive duration>` (for example,
+`after 2 minutes`) or an equivalent user request to proceed after a stated
+wait. If the setting is invalid or the duration is unclear, use `wait`.
+On expiry, defer the unanswered question and move to the next independent
+topic, or summarize what is blocked if none remains. If the user specified
+a fallback for this question, apply it within existing authority and label
+it as their delegated fallback in the handoff. Silence never grants approval.
+
+For a timed question, show the full question, options, wait and fallback in
+a replyable channel before starting the clock. Use a host wait that can receive
+a reply and wake at the deadline, keeping the turn active if needed. If the
+host cannot do both, explain that timed continuation is unavailable and use
+the ordinary wait. A blocking card that only returns on reply cannot time out
+the interview. On wake, handle any received reply, stop, or policy change
+first. Apply expiry only once, after the full interval, while the same question
+and policy are still current. Accept a later answer as a revision and revisit
+affected decisions.
 
 ## Keep the decision state accurate
 

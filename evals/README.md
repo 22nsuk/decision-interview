@@ -88,7 +88,7 @@ than silently ignoring host applicability or session resets.
 | `id` | Yes | Unique scenario identifier. |
 | `kind` | Yes | `activation-positive`, `activation-negative`, `policy-routing`, or `application`. |
 | `hosts` | Yes | Eligible profiles from the table below. This is applicability, not evidence that those profiles were tested. |
-| `user_messages` | Yes | Task inputs delivered in order, waiting for each assistant response. |
+| `user_messages` | Yes | Task inputs delivered in order. For a pending question, follow the case's reply timing even if the assistant turn is still open. |
 | `fixture` | No | Additional task material supplied as data, including any adversarial reference text. |
 | `workspace_files` | No | Relative-path-to-text map within the isolated workspace. File paths must be distinct under case-insensitive comparison. A file cannot also serve as a parent directory. |
 | `session_reset` | No | A real new session before the specified 1-based message index, carrying only the preceding assistant handoff. |
@@ -191,7 +191,9 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **25 scenarios**. Two fictional
+review on 2026-11-22. The suite now contains **27 scenarios**. The reply-policy
+cases cover an installation default, a question-specific fallback, an early
+reply, and a host without a timed reply channel. Two fictional
 cases exercise goal discovery beyond the supplied notes and recovery of lost options.
 Passing repository checks establish the structure of these cases. Behavioral
 results come from recorded trials.

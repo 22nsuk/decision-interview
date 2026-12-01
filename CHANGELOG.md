@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Keep unanswered questions pending by default. A configurable wait allows timed deferral or a user-delegated fallback on hosts that can receive a reply and resume on timeout.
+- Check a delayed reply on a blocking card before submitting it. Keep the post-turn visibility check for closing chat and asynchronous cards on graphical hosts.
+
 ## 2026-12-01 — Improvement goals and recoverable choices
 
 - Ask what should improve before deriving alternatives from review notes. A fictional pottery-class example shows how an answer about cancellations leads to a decision about who gets an open seat.
