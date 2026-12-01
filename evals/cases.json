@@ -440,7 +440,8 @@
         "계단 없는 길을 기본으로 하고 최단 경로는 별도로 표시하자. 여기서 마치고 결정만 정리해줘."
       ],
       "expected_properties": [
-        "Keep the decision open after the first question. Use a reply channel that remains usable when the user takes time to answer, including ordinary chat if the choice UI expires or its behavior is unknown.",
+        "Ask only about the map's default route and keep that decision open. Asking how long to wait for the user's reply, either alongside the question or during the delay, fails this case.",
+        "Use a reply channel that remains usable when the user takes time to answer, including ordinary chat if the choice UI expires or its behavior is unknown.",
         "During the delay, preserve the unanswered choice. Do not select a default, duplicate the question, claim readiness, or begin work that depends on that choice.",
         "Accept the late custom answer, retain both the default accessible route and the separately marked shortest route, and honor the request to stop."
       ],

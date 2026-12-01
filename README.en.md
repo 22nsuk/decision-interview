@@ -23,7 +23,7 @@ The skill instructions are in English; the conversation follows the user's langu
 
 ### Reply wait settings
 
-The default `wait` keeps the interview at the question until you reply. To change the default for an installation, set `Default reply policy` in the installed [SKILL.md](skills/decision-interview/SKILL.md) to a positive duration such as `after 2 minutes`. You can override it in the interview:
+With the default `wait`, the interview asks the original question and waits for your answer without asking how long you need. To change the default for an installation, set `Default reply policy` in the installed [SKILL.md](skills/decision-interview/SKILL.md) to a positive duration such as `after 2 minutes`. You can override it in the interview:
 
 - “For this interview, wait two minutes per question. If I haven't replied, defer it and move to the next independent topic.”
 - “For this question only, use option 1 as a planning assumption if I haven't replied in five minutes.”

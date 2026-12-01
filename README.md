@@ -23,7 +23,7 @@ Decision Interview는 결과를 바꿀 미결정 사항과 그 선행 조건을 
 
 ### 답변 대기 설정
 
-기본값 `wait`에서는 답이 올 때까지 그 질문에서 멈춥니다. 설치본 전체에 적용하려면 설치한 [SKILL.md](skills/decision-interview/SKILL.md)의 `Default reply policy` 값을 `after 2 minutes`처럼 양수와 시간 단위로 바꾸세요. 인터뷰 중에는 자연어로 덮어쓸 수 있습니다.
+기본값 `wait`에서는 원래 질문만 하고 답을 기다립니다. 답이 늦어져도 대기 시간을 따로 묻지 않습니다. 설치본 전체에 적용하려면 설치한 [SKILL.md](skills/decision-interview/SKILL.md)의 `Default reply policy` 값을 `after 2 minutes`처럼 양수와 시간 단위로 바꾸세요. 인터뷰 중에는 자연어로 덮어쓸 수 있습니다.
 
 - “이번 인터뷰에서는 질문마다 2분 기다리고, 답이 없으면 그 질문을 보류하고 다음 독립 안건으로 넘어가줘.”
 - “이번 질문만 5분 뒤에도 답이 없으면 1안을 가정하고 계획을 이어가줘.”

@@ -136,13 +136,16 @@ Default reply policy: `wait`
 
 Use the installed default unless the user gives an applicable preference in
 their own instructions or this interview. A current instruction for a question
-takes precedence. Under `wait`, ask once and yield until the user replies or
-redirects. Leave the interview and dependent work at that question. A suggested
-answer, a preselected option, or a runner timeout does not move it forward.
+takes precedence. Under `wait`, ask the interview question once and yield
+until the user replies or redirects. Leave dependent work pending. Do not ask
+how long to wait, either alongside the question or later in response to silence.
+A suggested answer, a preselected option, or a runner timeout does not move
+the interview forward.
 
 To enable timed continuation, use `after <positive duration>` (for example,
 `after 2 minutes`) or an equivalent user request to proceed after a stated
-wait. If the setting is invalid or the duration is unclear, use `wait`.
+wait. If the setting is invalid or the duration is unclear, use `wait`
+without prompting for a duration.
 
 For a timed question, show the full question, options, wait and fallback in
 a replyable channel before starting the clock. Use a host wait that can receive
