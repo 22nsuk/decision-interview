@@ -191,9 +191,9 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **27 scenarios**. The reply-policy
-cases cover an installation default, a question-specific fallback, an early
-reply, and a host without a timed reply channel. Two fictional
+review on 2026-11-22. The suite now contains **28 scenarios**. The reply-policy
+cases cover an installation default, a question-specific fallback and its
+dependent follow-up, an early reply, and a host without a timed reply channel. Two fictional
 cases exercise goal discovery beyond the supplied notes and recovery of lost options.
 Passing repository checks establish the structure of these cases. Behavioral
 results come from recorded trials.

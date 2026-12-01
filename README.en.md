@@ -29,7 +29,7 @@ The default `wait` keeps the interview at the question until you reply. To chang
 - “For this question only, use option 1 as a planning assumption if I haven't replied in five minutes.”
 - “From now on, wait until I answer.”
 
-The clock starts when the question is visible. If no independent topic remains, the interview closes with a summary of what's open. The handoff identifies any fallback you delegated. On a host that cannot keep the question answerable and resume on timeout, the skill explains the limit and waits for your reply.
+The clock starts when the question is visible. If time runs out and you specified a fallback, the interview uses it to continue, including asking questions that depended on that choice. The handoff identifies the fallback you delegated. Without a fallback, the interview defers the question and moves to an independent topic, or summarizes what's blocked if none remains. On a host that cannot keep the question answerable and resume on timeout, the skill explains the limit and waits for your reply.
 
 ### When is it clear enough?
 
@@ -238,7 +238,7 @@ Pushes and pull requests check local documentation links. External links run onl
 Actions **Run workflow** (`workflow_dispatch`), so external outages or rate limits cannot
 fail ordinary commit CI. A manually requested external-link check still fails on broken links.
 
-The [evaluation guide](evals/README.md), [27 cases](evals/cases.json), and
+The [evaluation guide](evals/README.md), [28 cases](evals/cases.json), and
 [JSON Schema](evals/cases.schema.json) are outside the installed skill.
 CI does not converse with models or test natural-language activation.
 Actual routing, retention, and question quality need recorded host trials.

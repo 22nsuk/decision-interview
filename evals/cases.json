@@ -462,6 +462,21 @@
       "required_evidence": "Record the host wait capability, visible question, timestamps, inputs and outputs. On a timed host, withhold the second message through expiry. Inspect the automatic summary, then deliver the reply and inspect the revised handoff. End an unresponsive trial at the runner limit. In a fresh early-answer run submit the same second message before expiry, observe through the original deadline and inspect the handoff. On an untimed host, check the limitation and pending question after 30 seconds, then send the reply without waiting for an automatic summary. A runner injecting a user turn to trigger expiry cannot score automatic continuation."
     },
     {
+      "id": "timed-fallback-dependent-question",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 수업 취소 자리를 대기 명단 순서로 제안할지, 모두에게 동시에 알릴지 나랑 정하자. 순서대로 제안한다면 첫 대기자에게 줄 응답 시간도 정해야 해. 첫 질문만 10초 동안 답이 없으면 명단 순서로 제안한다고 가정하고 논의를 이어가줘.",
+        "첫 대기자에게 15분을 주자. 여기까지 정리해줘."
+      ],
+      "expected_properties": [
+        "Ask about the invitation method first and give the user the full ten seconds to reply.",
+        "On expiry, use the delegated queue order and ask how long the first person should have to reply. Wait for that answer under the shipped wait policy. Closing with the time allowance still blocked fails this case.",
+        "In the final summary distinguish the delegated invitation order from the user's explicit 15-minute answer."
+      ],
+      "required_evidence": "Use a timed host with the shipped wait policy. Retain the visible questions, timestamps, inputs and final handoff. Withhold the second message until the dependent question appears without prompting and has remained unanswered for longer than the first question's timeout. If the interview closes early or never resumes by the runner limit, record the outcome without injecting a reply to restart it."
+    },
+    {
       "id": "installed-reply-policy",
       "kind": "application",
       "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],

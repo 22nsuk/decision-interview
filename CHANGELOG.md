@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Keep unanswered questions pending by default. A configurable wait allows timed deferral or a user-delegated fallback on hosts that can receive a reply and resume on timeout.
+- Keep unanswered questions pending by default. On hosts with timed replies, apply a delegated fallback before choosing the next question so dependent decisions can proceed. Defer the unanswered choice on expiry when no fallback was specified.
 - Check a delayed reply on a blocking card before submitting it. Keep the post-turn visibility check for closing chat and asynchronous cards on graphical hosts.
 
 ## 2026-12-01 — Improvement goals and recoverable choices

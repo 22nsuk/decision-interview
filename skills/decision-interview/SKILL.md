@@ -143,10 +143,6 @@ answer, a preselected option, or a runner timeout does not move it forward.
 To enable timed continuation, use `after <positive duration>` (for example,
 `after 2 minutes`) or an equivalent user request to proceed after a stated
 wait. If the setting is invalid or the duration is unclear, use `wait`.
-On expiry, defer the unanswered question and move to the next independent
-topic, or summarize what is blocked if none remains. If the user specified
-a fallback for this question, apply it within existing authority and label
-it as their delegated fallback in the handoff. Silence never grants approval.
 
 For a timed question, show the full question, options, wait and fallback in
 a replyable channel before starting the clock. Use a host wait that can receive
@@ -154,8 +150,17 @@ a reply and wake at the deadline, keeping the turn active if needed. If the
 host cannot do both, explain that timed continuation is unavailable and use
 the ordinary wait. A blocking card that only returns on reply cannot time out
 the interview. On wake, handle any received reply, stop, or policy change
-first. Apply expiry only once, after the full interval, while the same question
-and policy are still current. Accept a later answer as a revision and revisit
+first. Act on expiry only once, after the full interval, while the same
+question and policy are still current:
+
+- If the user specified a fallback for this question, apply it within existing
+  authority. Reassess the next requested step with that fallback in place,
+  including any question that depended on the choice. Identify the delegated
+  fallback in the handoff.
+- Otherwise, defer the unanswered question. Move to the next independent
+  topic, or summarize what is blocked if none remains.
+
+Silence never grants approval. Accept a later answer as a revision and revisit
 affected decisions.
 
 ## Keep the decision state accurate
