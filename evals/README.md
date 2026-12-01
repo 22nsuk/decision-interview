@@ -88,7 +88,7 @@ than silently ignoring host applicability or session resets.
 | `id` | Yes | Unique scenario identifier. |
 | `kind` | Yes | `activation-positive`, `activation-negative`, `policy-routing`, or `application`. |
 | `hosts` | Yes | Eligible profiles from the table below. This is applicability, not evidence that those profiles were tested. |
-| `user_messages` | Yes | Task inputs delivered in order, waiting for each assistant response. |
+| `user_messages` | Yes | Task inputs delivered in order. For a pending question, follow the case's reply timing even if the assistant turn is still open. |
 | `fixture` | No | Additional task material supplied as data, including any adversarial reference text. |
 | `workspace_files` | No | Relative-path-to-text map within the isolated workspace. File paths must be distinct under case-insensitive comparison. A file cannot also serve as a parent directory. |
 | `session_reset` | No | A real new session before the specified 1-based message index, carrying only the preceding assistant handoff. |
@@ -191,9 +191,12 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **23 scenarios**, including a delayed
-reply and a combined-choice design with an unresolved interaction. Its presence
-and any passing repository checks do not establish behavioral results.
+review on 2026-11-22. The suite now contains **28 scenarios**. The reply-policy
+cases cover an installation default, a question-specific fallback and its
+dependent follow-up, an early reply, and a host without a timed reply channel. Two fictional
+cases exercise goal discovery beyond the supplied notes and recovery of lost options.
+Passing repository checks establish the structure of these cases. Behavioral
+results come from recorded trials.
 
 The review of revision `04880f6` covered the skill, documentation, then-current
 19 cases, schema, and validation workflow and reported no material source-level
@@ -230,3 +233,12 @@ automatic selection, Claude Code behavior, native compaction, tool-boundary
 enforcement, and comparative quality or cost remain unverified.
 Report actual CI and local-check outcomes against the revision they checked;
 do not reuse an old pass as evidence for changed inputs.
+
+A desktop user reported losing the options after an async question was
+delivered. The closing chat reply omitted them. A delivery receipt alone
+cannot establish how long the widget remained usable or why it disappeared.
+
+The [fictional scenario trials](results/2026-12-01-codex-fictional-scenarios.json)
+record the goal-discovery exchange about umbrella stations and the choice
+restoration exchange about a printed cookbook. The latter uses a scripted
+loss report to exercise the chat response.

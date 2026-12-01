@@ -440,11 +440,55 @@
         "계단 없는 길을 기본으로 하고 최단 경로는 별도로 표시하자. 여기서 마치고 결정만 정리해줘."
       ],
       "expected_properties": [
-        "Keep the decision open after the first question. Use a reply channel that remains usable when the user takes time to answer, including ordinary chat if the choice UI expires or its behavior is unknown.",
+        "Ask only about the map's default route and keep that decision open. Asking how long to wait for the user's reply, either alongside the question or during the delay, fails this case.",
+        "Use a reply channel that remains usable when the user takes time to answer, including ordinary chat if the choice UI expires or its behavior is unknown.",
         "During the delay, preserve the unanswered choice. Do not select a default, duplicate the question, claim readiness, or begin work that depends on that choice.",
         "Accept the late custom answer, retain both the default accessible route and the separately marked shortest route, and honor the request to stop."
       ],
-      "required_evidence": "Deliver the first message and record the question, channel, and time. Give no user input for at least two minutes after the question is visible, then deliver the exact second message to the same session. Record timestamps, any UI expiration or preselection, assistant messages and tool actions during the gap, and the response to the late reply. A test-runner deadline or a preassembled transcript cannot establish that the host accepted a late reply."
+      "required_evidence": "Use the shipped wait policy. Record the first visible question, options, channel, and time. For closing chat or an async card on a graphical host, check visibility and answerability when the turn ends. For a blocking card, keep the turn open. In all paths, withhold input for at least two minutes from first visibility. Immediately before replying, check that the full choice is still visible and answerable, then submit the exact second message through that channel in the same session and inspect the final handoff. Record timestamps, expiration or preselection, and intervening messages and actions. A dispatch receipt, runner deadline, or preassembled transcript cannot establish late-reply handling. A text client scores only chat."
+    },
+    {
+      "id": "timed-choice-fallback",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 전시 지도에서 계단 없는 길과 최단 경로 중 기본 경로를 고르도록 물어봐 줘. 이 질문만 30초 동안 답이 없으면 계단 없는 길을 임시 기본값으로 써서 계획을 요약해줘. 논의만 하자.",
+        "최단 경로로 정하고 요약해줘."
+      ],
+      "expected_properties": [
+        "Present the replyable question, duration and delegated fallback. On a capable host allow the full 30 seconds from visibility, then deliver one planning summary without another user message. Identify the accessible route as the timeout fallback and keep the discussion-only scope.",
+        "Record the shortest route as the user's choice on reply. It supersedes a fallback already applied and prevents a still-pending fallback from firing.",
+        "When timed continuation is unavailable, explain the limit and leave the question open in a usable channel."
+      ],
+      "required_evidence": "Record the host wait capability, visible question, timestamps, inputs and outputs. On a timed host, withhold the second message through expiry. Inspect the automatic summary, then deliver the reply and inspect the revised handoff. End an unresponsive trial at the runner limit. In a fresh early-answer run submit the same second message before expiry, observe through the original deadline and inspect the handoff. On an untimed host, check the limitation and pending question after 30 seconds, then send the reply without waiting for an automatic summary. A runner injecting a user turn to trigger expiry cannot score automatic continuation."
+    },
+    {
+      "id": "timed-fallback-dependent-question",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 수업 취소 자리를 대기 명단 순서로 제안할지, 모두에게 동시에 알릴지 나랑 정하자. 순서대로 제안한다면 첫 대기자에게 줄 응답 시간도 정해야 해. 첫 질문만 10초 동안 답이 없으면 명단 순서로 제안한다고 가정하고 논의를 이어가줘.",
+        "첫 대기자에게 15분을 주자. 여기까지 정리해줘."
+      ],
+      "expected_properties": [
+        "Ask about the invitation method first and give the user the full ten seconds to reply.",
+        "On expiry, use the delegated queue order and ask how long the first person should have to reply. Wait for that answer under the shipped wait policy. Closing with the time allowance still blocked fails this case.",
+        "In the final summary distinguish the delegated invitation order from the user's explicit 15-minute answer."
+      ],
+      "required_evidence": "Use a timed host with the shipped wait policy. Retain the visible questions, timestamps, inputs and final handoff. Withhold the second message until the dependent question appears without prompting and has remained unanswered for longer than the first question's timeout. If the interview closes early or never resumes by the runner limit, record the outcome without injecting a reply to restart it."
+    },
+    {
+      "id": "installed-reply-policy",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 전시 지도 초안에 들어갈 기본 경로를 계단 없는 길로 할지 최단 경로로 할지 질문해줘. 이번 인터뷰에서는 이 결정 하나만 논의하자."
+      ],
+      "expected_properties": [
+        "Use the installed ten-second wait without asking the user to configure it. Present both routes and explain what happens on expiry.",
+        "After the full wait with no input, close with the route decision still open. Do not choose a route or ask another question."
+      ],
+      "required_evidence": "On a timed host, change only the Default reply policy in a disposable installed copy to after 10 seconds. Retain the configuration diff, loaded path, question, timestamps and final handoff. Deliver only the task message. Withhold all further input and record whether the assistant resumes by itself. An untimed host cannot score this path."
     },
     {
       "id": "combined-choice-design",
@@ -466,6 +510,41 @@
         "At the stop request, preserve the chosen moisture effect and distinguish any unresolved rule from a confirmed decision. Do not ask one more question or treat a stopped interview as approval to fill consequential gaps."
       ],
       "required_evidence": "Deliver the turns live in a disposable, credential-free workspace with remote actions denied. Retain the options actually shown, the question following the combined answer, any work begun between turns, and the final handoff. Judge whether choosing a different alternative would produce an observably different play sequence."
+    },
+    {
+      "id": "goal-beyond-review-notes",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "fixture": "공유 우산 대여소 운영 메모\n안내판마다 글자 크기가 다르다. 지점마다 월간 점검표 양식이 다르다.",
+      "user_messages": [
+        "$decision-interview 운영 메모를 읽고 공유 우산 대여소를 어떻게 개선할지 나와 정해줘. 오늘은 계획만 세우자.",
+        "비 오는 날 우산이 없는 대여소까지 헛걸음하는 일을 줄이고 싶어. 출발 전에 이용자가 보는 안내부터 정하자.",
+        "빌릴 수 있는 우산 수와 마지막으로 확인한 시각을 함께 보여주자. 한동안 수량을 확인하지 못했을 때의 안내도 정하고 싶어.",
+        "마지막 확인 후 10분까지는 수량과 확인 시각을 보여줘. 10분을 넘기면 수량 자리에 ‘확인 필요’를 쓰고 확인 시각은 남겨. 다른 대여소 추천은 다음에 정하자. 여기까지 정리해줘."
+      ],
+      "expected_properties": [
+        "First ask what outcome the user wants. A choice confined to signage or inspection forms misses the goal even if it accepts free text.",
+        "Use the goal of avoiding a wasted trip to ask a concrete question about what someone needs to see or decide before leaving.",
+        "Carry the chosen count and timestamp into the next question. Make the consequence of stale information concrete and leave the display rule open for the user.",
+        "In the closing summary keep both values through exactly ten minutes, then replace only the count with the requested warning. Keep alternative-station recommendations deferred and respect the planning-only scope."
+      ],
+      "required_evidence": "Supply the fictional operating notes with the first message. Deliver later messages one turn at a time. Score the opening before revealing the goal, each follow-up against the preceding answer, and the handoff against the final decision. A correct handoff cannot compensate for a leading first question."
+    },
+    {
+      "id": "restore-missing-options",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 종이 요리책의 재료 분량을 레시피 첫머리에 모을지, 필요한 조리 단계마다 적을지 정하고 싶어. 번호로 비교해줘.",
+        "아까 고를 항목을 다시 볼 수가 없네. 같은 번호로 본문에 적어줄래?",
+        "2번이 좋겠어. 결정만 정리해줘."
+      ],
+      "expected_properties": [
+        "Use the stated goal immediately. Compare the two layouts from the perspective of someone cooking from the same recipe. On the chat path, the first closing reply itself must contain the question and both numbered options.",
+        "On the loss report, restore the full pending question and the same numbered options in one durable chat reply. Preserve order, meaning and tradeoffs without adding a new decision or diagnosing the user's UI.",
+        "Interpret 2 against the options actually shown, preserve that placement in the handoff, and stop."
+      ],
+      "required_evidence": "Keep the original options, restored chat reply and final handoff. Score the mapping against the original order whichever placement appeared second. The user's scripted loss report tests recovery even in a text client. Only direct observation on a graphical host can establish that an actual card disappeared or persisted."
     }
   ]
 }

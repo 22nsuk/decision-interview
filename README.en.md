@@ -11,15 +11,25 @@ It preserves agreed conditions and closes with decisions, open questions, and a 
 
 - Check the conversation and supplied evidence before asking; separate discoverable facts from human choices.
 - Keep pending topics and relevant dependencies in a short, visible conversation recap, normally asking one question at a time.
-- Use open questions for intent, concrete alternatives for bounded choices, and examples or counterexamples for consequential assumptions.
+- When the improvement goal is open, first ask what should change. Use the supplied material as context. If the user already gave the goal, move directly to the next decision.
 - Compare options in the same situation, showing the action, its consequence, and the cost of choosing it. Accept combinations.
-- Leave questions open until the user answers or changes direction, subject to any deadline they set. If a choice UI expires or its waiting behavior is unknown, ask once in chat using numbered or named options.
+- In Codex desktop, default to leaving the question and every option in the closing chat message. Use an async card only when it remains visible and answerable across turns. If the user loses the options, restore them in their original order.
 - Separate decisions, verified facts, proposals, and uncertainty; preserve exact quantities, exclusions, exceptions, and ordering.
 - Revisit only affected choices after a revision. Resolve conflicting requirements and unclear delegation at the necessary boundary.
 - Turn repeated deferrals into evidence gathering or a next step. Exclude credentials and minimize personal information in recaps and handoffs.
 
 There is no fixed question count, ambiguity score, required subagent, MCP server, or automatic file storage.
 The skill instructions are in English; the conversation follows the user's language.
+
+### Reply wait settings
+
+With the default `wait`, the interview asks the original question and waits for your answer without asking how long you need. To change the default for an installation, set `Default reply policy` in the installed [SKILL.md](skills/decision-interview/SKILL.md) to a positive duration such as `after 2 minutes`. You can override it in the interview:
+
+- “For this interview, wait two minutes per question. If I haven't replied, defer it and move to the next independent topic.”
+- “For this question only, use option 1 as a planning assumption if I haven't replied in five minutes.”
+- “From now on, wait until I answer.”
+
+The clock starts when the question is visible. If time runs out and you specified a fallback, the interview uses it to continue, including asking questions that depended on that choice. The handoff identifies the fallback you delegated. Without a fallback, the interview defers the question and moves to an independent topic, or summarizes what's blocked if none remains. On a host that cannot keep the question answerable and resume on timeout, the skill explains the limit and waits for your reply.
 
 ### When is it clear enough?
 
@@ -228,7 +238,7 @@ Pushes and pull requests check local documentation links. External links run onl
 Actions **Run workflow** (`workflow_dispatch`), so external outages or rate limits cannot
 fail ordinary commit CI. A manually requested external-link check still fails on broken links.
 
-The [evaluation guide](evals/README.md), [23 cases](evals/cases.json), and
+The [evaluation guide](evals/README.md), [28 cases](evals/cases.json), and
 [JSON Schema](evals/cases.schema.json) are outside the installed skill.
 CI does not converse with models or test natural-language activation.
 Actual routing, retention, and question quality need recorded host trials.

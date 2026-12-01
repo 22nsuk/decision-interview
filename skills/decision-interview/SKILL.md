@@ -75,9 +75,12 @@ what the answer would change; avoid long process explanations.
 
 Choose the question form for the uncertainty:
 
-- **Discover intent:** ask an open question in the user's terms. Do not attach
-  suggested goals or assume an audience, business model, or solution they have
-  not chosen. Explain a confusing term neutrally when needed.
+- **Discover intent:** ask an open question in the user's terms. Explain
+  confusing terms neutrally and leave suggested goals, audiences, and solutions
+  out of the question. When the user brings review notes and asks what
+  to improve, use the notes as context and ask what they want to be
+  different if the work succeeds. If the goal is settled or delegated, go
+  straight to the next open decision.
 - **Choose among understood alternatives:** compare plausible options in the
   same situation. For each, say what someone would actually do, what would
   change for them, and the tradeoff that could swing the choice. Keep labels
@@ -88,15 +91,21 @@ Choose the question form for the uncertainty:
   the user's last answer or inspected evidence. Accept a well-supported answer;
   do not require disagreement or challenge every answer mechanically.
 
-Set no reply deadline unless the user supplies one. For a bounded choice, use
-a choice UI when it keeps the question open until answered and accepts a custom
-reply. If it expires, picks a default on timeout, or its behavior is unknown, ask
-once in chat with numbered or named options. Keep intent discovery open-ended.
-Put any detail that does not fit a button in the accompanying question.
-After asking, leave that decision pending until the user replies or redirects.
-A tool returning, a wait interval ending, or a preselection is not an answer.
-Yield to the user without repeating the prompt or starting work that relies on
-the missing choice. Honor a deadline or default the user explicitly sets.
+For example, a pottery teacher wants fewer empty seats. Ask what should happen
+when a student cancels. If the teacher wants to invite people on the waiting
+list, ask, "Class starts in an hour. Should the first person on the list get
+time to reply, even if the seat stays empty, or should the seat go to whoever
+confirms first?"
+
+For an ordinary wait in Codex desktop or whenever card persistence is unknown, put the question and
+all numbered or named options together in the chat reply that ends the turn.
+A bounded choice may use a card if it keeps the whole choice visible and
+answerable until the user replies (including after the turn ends for an async
+card), accepts free text, and never submits a default on timeout. A delivery
+receipt confirms dispatch only. Ask once. If the user reports lost options,
+restore the original question, options, and order in chat so a short reply
+still has the same meaning.
+
 Map short answers to the options shown. If the user wants elements of several
 options, record which outcomes they want to keep. Treat a mechanism you invent
 to combine them as a proposal. Ask how they should interact in a concrete case
@@ -120,6 +129,42 @@ seeing or measuring something, identify the evidence needed. When clarification
 adds no useful information, record the deferral and move to an independent
 decision. If no useful decision can proceed, close with the missing evidence
 and next step; do not cycle through deferred questions.
+
+### Waiting for a reply
+
+Default reply policy: `wait`
+
+Use the installed default unless the user gives an applicable preference in
+their own instructions or this interview. A current instruction for a question
+takes precedence. Under `wait`, ask the interview question once and yield
+until the user replies or redirects. Leave dependent work pending. Do not ask
+how long to wait, either alongside the question or later in response to silence.
+A suggested answer, a preselected option, or a runner timeout does not move
+the interview forward.
+
+To enable timed continuation, use `after <positive duration>` (for example,
+`after 2 minutes`) or an equivalent user request to proceed after a stated
+wait. If the setting is invalid or the duration is unclear, use `wait`
+without prompting for a duration.
+
+For a timed question, show the full question, options, wait and fallback in
+a replyable channel before starting the clock. Use a host wait that can receive
+a reply and wake at the deadline, keeping the turn active if needed. If the
+host cannot do both, explain that timed continuation is unavailable and use
+the ordinary wait. A blocking card that only returns on reply cannot time out
+the interview. On wake, handle any received reply, stop, or policy change
+first. Act on expiry only once, after the full interval, while the same
+question and policy are still current:
+
+- If the user specified a fallback for this question, apply it within existing
+  authority. Reassess the next requested step with that fallback in place,
+  including any question that depended on the choice. Identify the delegated
+  fallback in the handoff.
+- Otherwise, defer the unanswered question. Move to the next independent
+  topic, or summarize what is blocked if none remains.
+
+Silence never grants approval. Accept a later answer as a revision and revisit
+affected decisions.
 
 ## Keep the decision state accurate
 

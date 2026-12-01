@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Keep unanswered questions pending by default. On hosts with timed replies, apply a delegated fallback before choosing the next question so dependent decisions can proceed. Defer the unanswered choice on expiry when no fallback was specified.
+- Check a delayed reply on a blocking card before submitting it. Keep the post-turn visibility check for closing chat and asynchronous cards on graphical hosts.
+
+## 2026-12-01 — Improvement goals and recoverable choices
+
+- Ask what should improve before deriving alternatives from review notes. A fictional pottery-class example shows how an answer about cancellations leads to a decision about who gets an open seat.
+- Default to a complete question in the closing chat message on Codex desktop. Restore missing options with their original numbering.
+- Add two behavioral scenarios covering goal discovery, answer-dependent follow-ups, and missing choices. Extend the delayed-reply protocol to check visibility after turn completion on graphical hosts.
+
 ## 2026-11-29 — File-based validator regressions
 
 - Run the Python validator CLI on raw JSON and YAML fixtures and check the expected exit code and diagnostic. Keep unit coverage for rule combinations and the separate `skills-ref` package check.

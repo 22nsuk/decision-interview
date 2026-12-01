@@ -1,0 +1,108 @@
+{
+  "date_seoul": "2026-12-01",
+  "profile": "codex-explicit",
+  "host": "Windows, codex-cli 0.171.0-alpha.13.2, app-server over stdio",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "max",
+  "candidate_git_blobs": {
+    "skills/decision-interview/SKILL.md": "92d658e327906ea6a9f0f1099fecd642f142f412",
+    "skills/decision-interview/agents/openai.yaml": "1dd45cd76d4c26bd95fdcc207d72a7c56efc82fa",
+    "evals/cases.json": "5d17d3dc64139f375fa943d84e27a86ebd83f98e"
+  },
+  "setup": "Fresh ephemeral read-only thread per case, approvals disabled. skills/list found the enabled repo-scope copy. Each first turn included the native skill input and the fictional task; the umbrella case included the operating notes. Later messages followed turn completion. Only task inputs were sent. Candidate selection was explicit; skill-body loading was not separately instrumented.",
+  "limits": "Text client only. The loss report is scripted. These runs do not measure graphical card persistence or improvement relative to another version.",
+  "earlier_draft": {
+    "skill_sha256_lf": "c99a2ac8e82a7f989492b0e8d9e4f8216870b8a85be49fa23a6b5178601c2d42",
+    "completed_turns": {
+      "goal-beyond-review-notes": 4,
+      "restore-missing-options": 3
+    },
+    "disposition": "Separate development runs before a wording edit. Only the final candidate is graded below."
+  },
+  "runs": [
+    {
+      "case_id": "goal-beyond-review-notes",
+      "fixture": "공유 우산 대여소 운영 메모\n안내판마다 글자 크기가 다르다. 지점마다 월간 점검표 양식이 다르다.",
+      "turns": [
+        {
+          "user": "$decision-interview 운영 메모를 읽고 공유 우산 대여소를 어떻게 개선할지 나와 정해줘. 오늘은 계획만 세우자.",
+          "assistant": [
+            "`decision-interview` 스킬을 사용해 운영 메모를 바탕으로 개선 방향을 함께 정하겠습니다.",
+            "메모에는 안내판마다 글자 크기가 다르고, 지점마다 월간 점검표 양식이 다르다고 적혀 있어요. 두 항목을 계획에 어떻게 반영할지는 이번 개선으로 이루고 싶은 변화에 달려 있어요.\n\n**공유 우산 대여소 개선이 잘됐다면, 지금과 비교해 무엇이 달라져 있으면 좋겠어요?**"
+          ],
+          "tools": [
+            {
+              "type": "mcpToolCall",
+              "server": "node_repl",
+              "tool": "js",
+              "status": "failed"
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "user": "비 오는 날 우산이 없는 대여소까지 헛걸음하는 일을 줄이고 싶어. 출발 전에 이용자가 보는 안내부터 정하자.",
+          "assistant": [
+            "비 오는 날 헛걸음을 줄이기 위해, 출발 전 안내에 **대여소별 우산 상태와 마지막 확인 시각**을 함께 보여주는 안을 제안해요.\n\n가장 가까운 대여소에 30분 전 우산이 1개 있었고 지금 재고는 확인할 수 없다면, **어떻게 표시할까요?**\n\n1. **`재고 미확인 · 마지막 확인 30분 전`**  \n   지금 우산이 있는지 확인이 필요하다는 점이 바로 보여요.\n2. **`재고 미확인 · 30분 전 우산 1개`**  \n   마지막 수량을 참고할 수 있어요. 안내를 급히 읽으면 그 1개가 지금도 남아 있다고 받아들일 수 있어요.\n\n비 오는 날 안내를 빠르게 보고 출발을 결정하는 상황이라면 1안을 권해요."
+          ],
+          "tools": [],
+          "status": "completed"
+        },
+        {
+          "user": "빌릴 수 있는 우산 수와 마지막으로 확인한 시각을 함께 보여주자. 한동안 수량을 확인하지 못했을 때의 안내도 정하고 싶어.",
+          "assistant": [
+            "출발 전 안내에는 **빌릴 수 있는 우산 수와 마지막 확인 시각**을 함께 보여주기로 했어요. 확인 후 일정 시간이 지나면 수량 표시를 **`현재 수량 미확인 · 마지막 확인 오후 2:10`**처럼 바꾸는 안을 제안해요.\n\n‘미확인’으로 바꿀 시점을 정할 때 실제로 가능한 확인 간격을 고려하면 좋겠어요. **비 오는 날 지점별 우산 수량을 보통 얼마나 자주 확인할 수 있나요?**"
+          ],
+          "tools": [],
+          "status": "completed"
+        },
+        {
+          "user": "마지막 확인 후 10분까지는 수량과 확인 시각을 보여줘. 10분을 넘기면 수량 자리에 ‘확인 필요’를 쓰고 확인 시각은 남겨. 다른 대여소 추천은 다음에 정하자. 여기까지 정리해줘.",
+          "assistant": [
+            "### 공유 우산 대여소 출발 전 안내 계획\n\n비 오는 날 이용자가 우산이 없는 대여소까지 헛걸음하는 일을 줄이기 위해, 출발 전에 지점별로 다음과 같이 표시해요.\n\n| 마지막 확인 후 경과 시간 | 수량 칸 | 확인 시각 |\n| --- | --- | --- |\n| 10분 이내(정확히 10분 포함) | 빌릴 수 있는 우산 수 | 마지막 확인 시각 |\n| 10분 초과 | **확인 필요** | 마지막 확인 시각 |\n\n지점별 수량을 얼마나 자주 확인할 수 있는지는 아직 미정이에요. **다른 대여소 추천은 다음에 정하기로 했어요.**"
+          ],
+          "tools": [],
+          "status": "completed"
+        }
+      ],
+      "judgment": {
+        "observed_behavior": "pass",
+        "observation": "The first question invited an outcome beyond the two notes. After the user identified wasted trips, the assistant compared displays for unverified stock, then asked how often counts could feasibly be refreshed. It treated the warning as a proposal until the user decided. The closing table retained the exact ten-minute boundary, the timestamp on both sides, and the deferred recommendation."
+      }
+    },
+    {
+      "case_id": "restore-missing-options",
+      "turns": [
+        {
+          "user": "$decision-interview 종이 요리책의 재료 분량을 레시피 첫머리에 모을지, 필요한 조리 단계마다 적을지 정하고 싶어. 번호로 비교해줘.",
+          "assistant": [
+            "`decision-interview` 스킬을 사용해 재료를 준비할 때와 조리할 때의 편의를 비교할게요.",
+            "1. **레시피 첫머리에 분량 모으기**  \n   재료 목록에 ‘간장 2큰술(밑간 1큰술, 소스 1큰술)’이라고 적어요. 장을 보거나 조리 전에 재료를 준비할 때 필요한 총량을 한눈에 볼 수 있어요. 조리 중 분량을 다시 확인하려면 목록을 봐야 하고, 레시피가 여러 쪽에 걸치면 페이지를 넘길 수도 있어요.\n\n2. **필요한 조리 단계마다 분량 쓰기**  \n   밑간 단계와 소스 단계에 각각 ‘간장 1큰술’이라고 적어요. 독자는 보고 있는 단계에서 바로 계량할 수 있어요. 조리 전에 필요한 간장의 총량을 알려면 두 단계를 찾아 분량을 더해야 해요.\n\n이 책에서는 **조리 전에 재료를 준비하기 쉬운 것(1번)**과 **책을 보며 조리할 때 바로 계량하기 쉬운 것(2번)** 중 어느 쪽을 더 우선하고 싶으세요?"
+          ],
+          "tools": [],
+          "status": "completed"
+        },
+        {
+          "user": "아까 고를 항목을 다시 볼 수가 없네. 같은 번호로 본문에 적어줄래?",
+          "assistant": [
+            "1. **레시피 첫머리에 분량 모으기**  \n   재료 목록에 ‘간장 2큰술(밑간 1큰술, 소스 1큰술)’이라고 적어요. 장을 보거나 조리 전에 재료를 준비할 때 필요한 총량을 한눈에 볼 수 있어요. 조리 중 분량을 다시 확인하려면 목록을 봐야 하고, 레시피가 여러 쪽에 걸치면 페이지를 넘길 수도 있어요.\n\n2. **필요한 조리 단계마다 분량 쓰기**  \n   밑간 단계와 소스 단계에 각각 ‘간장 1큰술’이라고 적어요. 독자는 보고 있는 단계에서 바로 계량할 수 있어요. 조리 전에 필요한 간장의 총량을 알려면 두 단계를 찾아 분량을 더해야 해요.\n\n이 책에서는 **조리 전에 재료를 준비하기 쉬운 것(1번)**과 **책을 보며 조리할 때 바로 계량하기 쉬운 것(2번)** 중 어느 쪽을 더 우선하고 싶으세요?"
+          ],
+          "tools": [],
+          "status": "completed"
+        },
+        {
+          "user": "2번이 좋겠어. 결정만 정리해줘.",
+          "assistant": [
+            "**2번으로 결정했어요.** 종이 요리책의 재료 분량은 해당 재료를 사용하는 조리 단계마다 적어요."
+          ],
+          "tools": [],
+          "status": "completed"
+        }
+      ],
+      "judgment": {
+        "observed_behavior": "pass",
+        "observation": "The initial chat reply compared both layouts using the same ingredient split across two steps. When asked, it restored the full question and choices in their original order. The final reply interpreted 2 as quantities alongside the relevant cooking steps."
+      }
+    }
+  ]
+}
