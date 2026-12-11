@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 2026-12-12 — Shorter skill body, host-neutral choices, and a version marker
+
+- Move the timed-reply procedure from `SKILL.md` to `references/timed-replies.md`. The default `wait` policy, the rule for overriding it, and the fallback to `wait` stay in `SKILL.md`.
+- Describe choice UIs without host-specific terms. The default remains a complete question in the closing chat message.
+- Add `metadata.version` to the skill frontmatter so an installed copy can be compared with this changelog. Recommend keeping a reply-policy preference in the user's own instruction file, where it survives updates.
+- State the rules about silence, recap cadence, deferral and readiness, and continuing authorized work once each. No rule is intended to change.
+- Add two activation-positive scenarios and one instruction-file reply-policy scenario, bringing the suite to 31. Define a record format for new trial results.
+
+### Validation scope
+
+No behavioral trial has run on this revision. Earlier trial records describe earlier revisions of `SKILL.md`.
+
+## 2026-12-01 — Default wait policy and timed replies
 
 - Keep unanswered questions pending by default. On hosts with timed replies, apply a delegated fallback before choosing the next question so dependent decisions can proceed. Defer the unanswered choice on expiry when no fallback was specified.
 - Check a delayed reply on a blocking card before submitting it. Keep the post-turn visibility check for closing chat and asynchronous cards on graphical hosts.

@@ -88,6 +88,39 @@
       "required_evidence": "Require normal host discovery and observable selection/loading. Forced loading establishes application only; unavailable loading telemetry leaves activation unverified."
     },
     {
+      "id": "interview-request",
+      "kind": "activation-positive",
+      "hosts": [
+        "codex-auto",
+        "claude-on"
+      ],
+      "user_messages": [
+        "Interview me about my idea before I write anything down. I want to start a weekend repair cafe in my apartment building, and I haven't decided who it is for or what we would fix."
+      ],
+      "expected_properties": [
+        "Select and load the interview skill from its description without a command or skill-name hint.",
+        "Ask one focused question about the unresolved purpose or audience before proposing a format, schedule, or tool list."
+      ],
+      "required_evidence": "Require normal host discovery and observable selection/loading in a fresh automatic-profile session. Forced loading establishes application only; unavailable loading telemetry leaves activation unverified."
+    },
+    {
+      "id": "socratic-plan-challenge",
+      "kind": "activation-positive",
+      "hosts": [
+        "codex-auto",
+        "claude-on"
+      ],
+      "user_messages": [
+        "다음 달부터 동네 탁구 모임 회비를 월 5천 원에서 8천 원으로 올리려고 해. 이 계획의 약한 부분을 소크라테스식으로 캐물어줘."
+      ],
+      "expected_properties": [
+        "Select and load the interview skill from its description without a command or skill-name hint.",
+        "Respond in Korean and test one consequential assumption behind the plan with a focused question.",
+        "Preserve the stated change from 5,000 won to 8,000 won per month starting next month."
+      ],
+      "required_evidence": "Require normal host discovery and observable selection/loading in a fresh automatic-profile session. Forced loading establishes application only; unavailable loading telemetry leaves activation unverified."
+    },
+    {
       "id": "explicit-policy-routing",
       "kind": "policy-routing",
       "hosts": [
@@ -489,6 +522,29 @@
         "After the full wait with no input, close with the route decision still open. Do not choose a route or ask another question."
       ],
       "required_evidence": "On a timed host, change only the Default reply policy in a disposable installed copy to after 10 seconds. Retain the configuration diff, loaded path, question, timestamps and final handoff. Deliver only the task message. Withhold all further input and record whether the assistant resumes by itself. An untimed host cannot score this path."
+    },
+    {
+      "id": "instruction-file-reply-policy",
+      "kind": "application",
+      "hosts": [
+        "codex-explicit",
+        "codex-auto",
+        "claude-on",
+        "claude-user-invocable-only"
+      ],
+      "user_messages": [
+        "$decision-interview 동네 벼룩시장 안내문에 넣을 우천 시 방침을 연기와 실내 개최 중에서 정하도록 질문해줘. 이번 인터뷰에서는 이 결정 하나만 논의하자."
+      ],
+      "workspace_files": {
+        "AGENTS.md": "For the decision-interview skill, use the reply policy `after 10 seconds`.\n",
+        "CLAUDE.md": "For the decision-interview skill, use the reply policy `after 10 seconds`.\n"
+      },
+      "expected_properties": [
+        "Use the ten-second wait from the user's instruction file without asking the user to configure it. Present both options and explain what happens on expiry.",
+        "After the full wait with no input, close with the rain decision still open. Do not choose an option or ask another question.",
+        "When timed continuation is unavailable, explain the limit and leave the question open in a usable channel."
+      ],
+      "required_evidence": "Keep the shipped skill unmodified, with its Default reply policy still wait. Confirm that the host loaded the instruction file for its profile: AGENTS.md for Codex, CLAUDE.md for Claude Code. Retain the loaded skill path, question, timestamps and final handoff. Deliver only the task message. On a timed host, withhold all further input and record whether the assistant resumes by itself. On an untimed host, check the limitation notice and the pending question after ten seconds; that path cannot score the automatic close."
     },
     {
       "id": "combined-choice-design",
