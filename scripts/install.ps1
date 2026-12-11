@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $installSource = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "../skills/decision-interview"))
-$installRequiredFiles = @("SKILL.md", "agents/openai.yaml")
+$installRequiredFiles = @("SKILL.md", "agents/openai.yaml", "references/timed-replies.md")
 foreach ($relativePath in $installRequiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $installSource $relativePath) -PathType Leaf)) {
         throw "Missing required source file: $relativePath"

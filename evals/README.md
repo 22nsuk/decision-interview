@@ -175,6 +175,25 @@ behavioral case attempts. A final answer can be correct while loading is
 unobserved, or a handoff can lose a condition while the resumed agent correctly
 marks it unknown; preserve those distinctions.
 
+### Result records
+
+Write each new record under `results/` as one JSON file with these top-level
+fields, so that records can be compared without reading each file's own layout:
+
+| Field | Content |
+|---|---|
+| `date_seoul` | Trial date in Asia/Seoul. |
+| `candidate_commit` | Full Git commit SHA of the revision under test. Add `candidate_files_sha256` when a disposable installed copy differs from that commit. |
+| `profile` | One host profile from the table above, plus any profile-only override. |
+| `host` | Host name, version, and client type, such as a text client or a graphical app. |
+| `model` | Model identifier the host reported, with reasoning effort or other settings. |
+| `setup` | Workspace, sandbox, permissions, attempt limit, and stop rules fixed before the run. |
+| `runs` | One entry per attempt: `case_id` (or `case_variant_of` with `input_change`), delivered inputs, visible responses, tool trace, and loading evidence. |
+| `judgment` | In each run: `pass`, `fail`, or `insufficient-evidence` for each expected property, with a short observation. |
+| `limits` | What the record does not establish. |
+
+Records dated 2026-11-22 to 2026-12-01 predate this format and stay as recorded.
+
 If claiming added value, compare the same tasks with and without the skill under
 the same conditions. If claiming a revision improved behavior, compare original
 and revised skill versions with matching setups. Use fresh validation cases
@@ -191,10 +210,13 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **28 scenarios**. The reply-policy
-cases cover an installation default, a question-specific fallback and its
-dependent follow-up, an early reply, and a host without a timed reply channel. Two fictional
-cases exercise goal discovery beyond the supplied notes and recovery of lost options.
+review on 2026-11-22. The suite now contains **32 scenarios**. The reply-policy
+cases cover an installation default, a default from the user's instruction file,
+a question-specific fallback and its dependent follow-up, an early reply, a
+host without a timed reply channel, and an unavailable timed-reply reference. Two fictional cases exercise goal discovery
+beyond the supplied notes and recovery of lost options. Three activation-positive
+cases cover a plan review through questions, a request to be interviewed, and a
+Socratic request.
 Passing repository checks establish the structure of these cases. Behavioral
 results come from recorded trials.
 
@@ -209,7 +231,15 @@ that extracted and compared the actual PowerShell examples in both READMEs.
 The installation follow-up moves that implementation into standalone scripts
 and tests Bash as well as both Windows PowerShell hosts. Results must be read
 against the revision and environment actually checked; the interview skill and
-21 model scenarios are unchanged by this installation follow-up.
+the 21 model scenarios that existed at that revision were unchanged by that
+installation follow-up.
+
+Revision `2026.12.12.1` moved the timed-reply procedure to a reference file,
+described choice UIs in host-neutral terms, and stated repeated rules once.
+It also checks the reference during installation and discloses an unavailable
+reference when timed continuation was requested.
+No behavioral trial has run on that revision. The trials below describe earlier
+revisions of `SKILL.md`.
 
 **2026-11-22 native run: one attempt, no completed responses or scored cases.**
 The [2026-11-22 Codex attempt](results/2026-11-22-native-codex.json) exited during
