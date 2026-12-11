@@ -73,13 +73,18 @@ assert_absent "$test_root/no-such-target"
 expect_failure bash "$test_installer" ''
 printf 'PASS: existing directories, files, live/dangling links, and empty destination rejected\n'
 
-for test_required in SKILL.md agents/openai.yaml; do
+test_required_files=(SKILL.md agents/openai.yaml references/timed-replies.md)
+# The installer reports its source by physical path, which differs behind a symlinked temp directory.
+test_source_physical="$(CDPATH= cd -- "$test_source" && pwd -P)"
+for test_required in "${test_required_files[@]}"; do
   mv "$test_source/$test_required" "$test_root/saved-required-file"
   expect_failure bash "$test_installer" "$test_root/missing-source-parent/skill"
+  grep -Fq "Missing required source file: $test_source_physical/$test_required" "$test_root/failure.log" ||
+    fail "wrong diagnostic for missing source: $test_required"
   assert_absent "$test_root/missing-source-parent"
   mv "$test_root/saved-required-file" "$test_source/$test_required"
 done
-printf 'PASS: either required source file missing, no destination created\n'
+printf 'PASS: each required source file checked, no destination created\n'
 
 # Inject a competitor after preflight, immediately before the exclusive mkdir.
 (
@@ -113,21 +118,26 @@ diff -r "$test_source" "$test_root/failed-copy"
 printf 'PASS: partial-copy failure cleanup and retry\n'
 
 # A zero exit code is insufficient when a required file is missing or corrupt.
-for test_fault in missing corrupt; do
-  (
-    export DECISION_TEST_FAULT="$test_fault"
-    cp() {
-      command cp "$@"
-      for copy_destination; do :; done
-      if [ "$DECISION_TEST_FAULT" = missing ]; then
-        rm "$copy_destination/agents/openai.yaml"
-      else
-        printf 'wrong contents\n' > "$copy_destination/SKILL.md"
-      fi
-    }
-    export -f cp
-    expect_failure bash "$test_installer" "$test_root/invalid-result"
-  )
-  assert_absent "$test_root/invalid-result"
+for test_required in "${test_required_files[@]}"; do
+  for test_fault in missing corrupt; do
+    (
+      export DECISION_TEST_FAULT="$test_fault"
+      export DECISION_TEST_REQUIRED="$test_required"
+      cp() {
+        command cp "$@" || return $?
+        for copy_destination; do :; done
+        if [ "$DECISION_TEST_FAULT" = missing ]; then
+          rm -- "$copy_destination/$DECISION_TEST_REQUIRED"
+        else
+          printf 'wrong contents\n' > "$copy_destination/$DECISION_TEST_REQUIRED"
+        fi
+      }
+      export -f cp
+      expect_failure bash "$test_installer" "$test_root/invalid-result"
+    )
+    grep -Fq "Installed file verification failed: $test_root/invalid-result/$test_required" "$test_root/failure.log" ||
+      fail "wrong diagnostic for $test_fault copied file: $test_required"
+    assert_absent "$test_root/invalid-result"
+  done
 done
-printf 'PASS: missing or corrupt copied files fail verification and clean up\n'
+printf 'PASS: each missing or corrupt required copy fails verification and cleans up\n'

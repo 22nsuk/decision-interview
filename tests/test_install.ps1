@@ -37,7 +37,7 @@ function Invoke-TestInstall([string] $Installer, [string] $Target, [switch] $Exp
     return $failure
 }
 
-function Invoke-CopyFault([string] $Installer, [string] $Target, [string] $Mode) {
+function Invoke-CopyFault([string] $Installer, [string] $Target, [string] $Mode, [string] $RequiredPath) {
     # Substitute only copying; the installer still performs real staging, checks,
     # publication, and cleanup. No test hooks are added to the public installer.
     function Copy-Item {
@@ -49,8 +49,16 @@ function Invoke-CopyFault([string] $Installer, [string] $Target, [string] $Mode)
         }
         if ($Mode -eq "omit-files") { return }
         Microsoft.PowerShell.Management\Copy-Item @PSBoundParameters
-        if ($Mode -eq "corrupt-required" -and (Split-Path -Leaf $LiteralPath) -eq "SKILL.md") {
-            [System.IO.File]::WriteAllText((Join-Path $Destination "SKILL.md"), "truncated", $decisionUtf8)
+        if ($Mode -eq "omit-required" -or $Mode -eq "corrupt-required") {
+            $faultPath = Join-Path $Destination $RequiredPath
+            if ([System.IO.File]::Exists($faultPath)) {
+                if ($Mode -eq "omit-required") {
+                    [System.IO.File]::Delete($faultPath)
+                }
+                else {
+                    [System.IO.File]::WriteAllText($faultPath, "truncated", $decisionUtf8)
+                }
+            }
         }
         if ($Mode -eq "destination-race") {
             # An empty competing destination must also be preserved by the real move.
@@ -116,28 +124,51 @@ try {
     }
     Write-Output "PASS: existing directory and file refusal without modification"
 
-    foreach ($relativePath in @("SKILL.md", "agents/openai.yaml")) {
+    $decisionRequiredPaths = @("SKILL.md", "agents/openai.yaml", "references/timed-replies.md")
+    foreach ($relativePath in $decisionRequiredPaths) {
         $decisionRequiredPath = Join-Path $decisionFixture $relativePath
         $decisionRequiredBytes = [System.IO.File]::ReadAllBytes($decisionRequiredPath)
         [System.IO.File]::Delete($decisionRequiredPath)
         try {
             $decisionMissingDestination = Join-Path $decisionTemporaryRoot "missing-source-parent/skill"
-            $null = Invoke-TestInstall $decisionFixtureInstaller $decisionMissingDestination -ExpectFailure
+            $decisionFailure = Invoke-TestInstall $decisionFixtureInstaller $decisionMissingDestination -ExpectFailure
+            if ($decisionFailure.Exception.Message -ne "Missing required source file: $relativePath") {
+                throw "Wrong diagnostic for missing source: $relativePath"
+            }
             if (Test-Path -LiteralPath (Split-Path -Parent $decisionMissingDestination)) {
                 throw "Missing required source created a destination parent."
             }
         }
         finally { [System.IO.File]::WriteAllBytes($decisionRequiredPath, $decisionRequiredBytes) }
     }
-    Write-Output "PASS: both required source files checked before destination changes"
+    Write-Output "PASS: each required source file checked before destination changes"
 
-    foreach ($decisionMode in @("copy-error", "omit-files", "corrupt-required", "destination-race")) {
-        $decisionFaultParent = Join-Path $decisionTemporaryRoot $decisionMode
+    $decisionFaultCases = @(
+        @{ Mode = "copy-error" }
+        @{ Mode = "omit-files" }
+        @{ Mode = "destination-race" }
+    )
+    foreach ($relativePath in $decisionRequiredPaths) {
+        $decisionFaultCases += @{ Mode = "omit-required"; RequiredPath = $relativePath }
+        $decisionFaultCases += @{ Mode = "corrupt-required"; RequiredPath = $relativePath }
+    }
+    foreach ($decisionCase in $decisionFaultCases) {
+        $decisionMode = $decisionCase.Mode
+        $decisionFaultName = $decisionMode + "-" + ($decisionCase.RequiredPath -replace "/", "-")
+        $decisionFaultParent = Join-Path $decisionTemporaryRoot $decisionFaultName
         [void] [System.IO.Directory]::CreateDirectory($decisionFaultParent)
         $decisionFaultTarget = Join-Path $decisionFaultParent "decision-interview"
-        $decisionFailure = Invoke-CopyFault $decisionFixtureInstaller $decisionFaultTarget $decisionMode
+        $decisionFailure = Invoke-CopyFault $decisionFixtureInstaller $decisionFaultTarget $decisionMode $decisionCase.RequiredPath
         if ($decisionMode -eq "copy-error" -and $decisionFailure.Exception.Message -ne "Injected copy failure.") {
             throw "The injected copy error was not observed."
+        }
+        if ($decisionMode -eq "omit-required" -and
+            $decisionFailure.Exception.Message -ne "Copy did not produce required file: $($decisionCase.RequiredPath)") {
+            throw "Wrong diagnostic for omitted required copy: $($decisionCase.RequiredPath)"
+        }
+        if ($decisionMode -eq "corrupt-required" -and
+            $decisionFailure.Exception.Message -ne "Copied file differs from source: $($decisionCase.RequiredPath)") {
+            throw "Wrong diagnostic for corrupt required copy: $($decisionCase.RequiredPath)"
         }
         if ($decisionMode -eq "destination-race") {
             $decisionEntries = @(Get-ChildItem -LiteralPath $decisionFaultParent -Force)

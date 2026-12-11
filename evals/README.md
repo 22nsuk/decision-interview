@@ -210,10 +210,10 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **31 scenarios**. The reply-policy
+review on 2026-11-22. The suite now contains **32 scenarios**. The reply-policy
 cases cover an installation default, a default from the user's instruction file,
-a question-specific fallback and its dependent follow-up, an early reply, and a
-host without a timed reply channel. Two fictional cases exercise goal discovery
+a question-specific fallback and its dependent follow-up, an early reply, a
+host without a timed reply channel, and an unavailable timed-reply reference. Two fictional cases exercise goal discovery
 beyond the supplied notes and recovery of lost options. Three activation-positive
 cases cover a plan review through questions, a request to be interviewed, and a
 Socratic request.
@@ -234,8 +234,10 @@ against the revision and environment actually checked; the interview skill and
 the 21 model scenarios that existed at that revision were unchanged by that
 installation follow-up.
 
-The 2026-12-12 revision moved the timed-reply procedure to a reference file,
+Revision `2026.12.12.1` moved the timed-reply procedure to a reference file,
 described choice UIs in host-neutral terms, and stated repeated rules once.
+It also checks the reference during installation and discloses an unavailable
+reference when timed continuation was requested.
 No behavioral trial has run on that revision. The trials below describe earlier
 revisions of `SKILL.md`.
 

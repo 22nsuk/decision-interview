@@ -13,7 +13,7 @@ It preserves agreed conditions and closes with decisions, open questions, and a 
 - Keep pending topics and relevant dependencies in a short, visible conversation recap, normally asking one question at a time.
 - When the improvement goal is open, first ask what should change. Use the supplied material as context. If the user already gave the goal, move directly to the next decision.
 - Compare options in the same situation, showing the action, its consequence, and the cost of choosing it. Accept combinations.
-- By default, leave the question and every option in the closing chat message. Use a host choice UI only when it is known to stay visible and answerable after the turn ends, accept free text, and never submit a default on timeout. If the user loses the options, restore them in their original order.
+- By default, leave the question and every option in the closing chat message. Use a host choice UI only when it is known to stay visible and answerable until the user replies, accept free text, and never submit a default on timeout. If the turn ends before the reply, the choice must remain visible and answerable after the turn ends. If the user loses the options, restore them in their original order.
 - Separate decisions, verified facts, proposals, and uncertainty; preserve exact quantities, exclusions, exceptions, and ordering.
 - Revisit only affected choices after a revision. Resolve conflicting requirements and unclear delegation at the necessary boundary.
 - Turn repeated deferrals into evidence gathering or a next step. Exclude credentials and minimize personal information in recaps and handoffs.
@@ -29,7 +29,7 @@ With the default `wait`, the interview asks the original question and waits for 
 - “For this question only, use option 1 as a planning assumption if I haven't replied in five minutes.”
 - “From now on, wait until I answer.”
 
-The clock starts when the question is visible. If time runs out and you specified a fallback, the interview uses it to continue, including asking questions that depended on that choice. The handoff identifies the fallback you delegated. Without a fallback, the interview defers the question and moves to an independent topic, or summarizes what's blocked if none remains. On a host that cannot keep the question answerable and resume on timeout, the skill explains the limit and waits for your reply. The procedure lives in [references/timed-replies.md](skills/decision-interview/references/timed-replies.md), which the skill reads only for timed replies.
+The clock starts when the question is visible. If time runs out and you specified a fallback, the interview uses it to continue, including asking questions that depended on that choice. The handoff identifies the fallback you delegated. Without a fallback, the interview defers the question and moves to an independent topic, or summarizes what's blocked if none remains. If the host cannot keep the question answerable and resume on timeout, or the timed-reply instructions cannot be read, the skill explains the limit and waits for your reply. The procedure lives in [references/timed-replies.md](skills/decision-interview/references/timed-replies.md), which the skill reads only for timed replies.
 
 To use another default in every interview, put a line like the one below, with a positive duration, in your own instruction file that the host reads (`AGENTS.md` for Codex, `CLAUDE.md` for Claude Code). The skill gives your instructions precedence over the installed default, and the setting survives skill updates.
 
@@ -152,8 +152,8 @@ For Claude Code, use `& .\scripts\install.ps1 -Destination (Join-Path $HOME ".cl
 Use `-Destination` for project installations too. Relative destinations use the current PowerShell location.
 
 Both scripts refuse existing files, directories, and symbolic links, including dangling links.
-They check `SKILL.md` and `agents/openai.yaml` before and after copying and report success only
-when the two copied files match their sources. On a copy or verification failure, cleanup removes
+They require `SKILL.md`, `agents/openai.yaml`, and `references/timed-replies.md` before copying
+and report success only when all three copied files match their sources. On a copy or verification failure, cleanup removes
 only the incomplete installation or staging directory created by that invocation. It does not
 remove a pre-existing destination or one claimed first by another installation process.
 If cleanup fails or the process is forcibly terminated, inspect any remaining path before retrying.
@@ -161,10 +161,11 @@ Parent directories are retained. Host settings, caller variables, and the curren
 
 ### After copying and when updating
 
-- Confirm that `SKILL.md` and `agents/openai.yaml` are directly under the destination, without an extra nested directory.
+- Confirm the installed layout: `SKILL.md`, `agents/openai.yaml`, and `references/timed-replies.md` at those relative paths under the destination, without an extra nested skill directory.
 - Check the host's skill list and selected path, including competing copies with the same name.
 - Check the invocation policy below and invoke the skill. Discovery, selection, and behavior are distinct checks.
-- Before updating, compare `metadata.version` in the installed `SKILL.md` with the date of the latest [CHANGELOG.md](CHANGELOG.md) entry. An installed copy without `metadata.version` predates 2026-12-12.
+- Before updating, compare the full `metadata.version` in the installed `SKILL.md` with the latest version in [CHANGELOG.md](CHANGELOG.md). Versions use `YYYY.MM.DD.N` (Asia/Seoul), starting at `N=1` for each date and incrementing for each further published skill revision that day. A missing marker denotes an older, unversioned copy.
+- The version identifies the revision of the skill body, not the integrity of the whole installation. Compare the entire installed skill directory with the matching source, accounting for intentional local overrides; copy the entire directory when updating.
 - If you edited the installed copy, decide what to preserve, such as the invocation setting, and back it up before replacement. The new-install commands deliberately do not overwrite an existing installation.
 
 ## Invocation policy
@@ -249,7 +250,7 @@ Pushes and pull requests check local documentation links. External links run onl
 Actions **Run workflow** (`workflow_dispatch`), so external outages or rate limits cannot
 fail ordinary commit CI. A manually requested external-link check still fails on broken links.
 
-The [evaluation guide](evals/README.md), [31 cases](evals/cases.json), and
+The [evaluation guide](evals/README.md), [32 cases](evals/cases.json), and
 [JSON Schema](evals/cases.schema.json) are outside the installed skill.
 CI does not converse with models or test natural-language activation.
 Actual routing, retention, and question quality need recorded host trials.
