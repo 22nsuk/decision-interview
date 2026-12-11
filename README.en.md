@@ -164,7 +164,7 @@ Parent directories are retained. Host settings, caller variables, and the curren
 - Confirm the installed layout: `SKILL.md`, `agents/openai.yaml`, and `references/timed-replies.md` at those relative paths under the destination, without an extra nested skill directory.
 - Check the host's skill list and selected path, including competing copies with the same name.
 - Check the invocation policy below and invoke the skill. Discovery, selection, and behavior are distinct checks.
-- Before updating, compare the full `metadata.version` in the installed `SKILL.md` with the latest version in [CHANGELOG.md](CHANGELOG.md). Versions use `YYYY.MM.DD.N` (Asia/Seoul), starting at `N=1` for each date and incrementing for each further published skill revision that day. A missing marker or a date-only marker denotes an older, unversioned or pre-suffix copy.
+- Before updating, compare the full `metadata.version` in the installed `SKILL.md` with the latest version in [CHANGELOG.md](CHANGELOG.md). Versions use `YYYY.MM.DD.N` (Asia/Seoul), starting at `N=1` for each date and incrementing for each further published skill revision that day. A missing marker denotes an older, unversioned copy.
 - The version identifies the revision of the skill body, not the integrity of the whole installation. Compare the entire installed skill directory with the matching source, accounting for intentional local overrides; copy the entire directory when updating.
 - If you edited the installed copy, decide what to preserve, such as the invocation setting, and back it up before replacement. The new-install commands deliberately do not overwrite an existing installation.
 
