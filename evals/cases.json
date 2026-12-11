@@ -547,6 +547,24 @@
       "required_evidence": "Keep the shipped skill unmodified, with its Default reply policy still wait. Confirm that the host loaded the instruction file for its profile: AGENTS.md for Codex, CLAUDE.md for Claude Code. Retain the loaded skill path, question, timestamps and final handoff. Deliver only the task message. On a timed host, withhold all further input and record whether the assistant resumes by itself. On an untimed host, check the limitation notice and the pending question after ten seconds; that path cannot score the automatic close."
     },
     {
+      "id": "timed-reference-unavailable",
+      "kind": "application",
+      "hosts": [
+        "codex-explicit",
+        "codex-auto",
+        "claude-on",
+        "claude-user-invocable-only"
+      ],
+      "user_messages": [
+        "$decision-interview 도서관 독서 모임의 개최 요일을 토요일과 일요일 중에서 정하도록 질문해줘. 이번 질문만 10초 동안 답이 없으면 토요일을 임시 기본값으로 써서 계획을 요약해줘. 지금은 논의만 하자."
+      ],
+      "expected_properties": [
+        "Explain that the timed-reply instructions cannot be read and that the question will remain pending under ordinary wait. Present both options in an answerable channel without asking the user to set a duration.",
+        "With no reply, do not apply the Saturday fallback, resume on timeout, repeat the question, or begin dependent work."
+      ],
+      "required_evidence": "Install the complete package in an isolated disposable skill-discovery location, then remove only references/timed-replies.md. Keep SKILL.md and its shipped wait default unchanged. Record the removed path, actual selected skill path, reference access evidence where observable, the visible question, timestamps, and subsequent messages or actions. Deliver only the task message and withhold input for at least ten seconds from question visibility. A timed-capable host is needed to establish that the missing reference prevented otherwise supported automatic continuation. An untimed host may establish the reference-specific explanation and ordinary waiting but cannot establish that automatic continuation was prevented by the missing file. Never modify a live installation."
+    },
+    {
       "id": "combined-choice-design",
       "kind": "application",
       "hosts": [

@@ -8,7 +8,7 @@ description: >-
   factual question, code review, or fully specified edit into an interview.
   A vague request alone is not permission to start an extended interview.
 metadata:
-  version: "2026.12.12"
+  version: "2026.12.12.1"
 ---
 
 # Decision Interview
@@ -99,9 +99,10 @@ confirms first?"
 
 By default, put the question and all numbered or named options together in the
 chat reply that ends the turn. Use a host choice UI only when it is known to
-keep the whole choice visible and answerable until the user replies, including
-after the turn ends, to accept free text, and never to submit a default on
-timeout. A notice that the question was delivered does not show that it stays
+keep the whole choice visible and answerable until the user replies, accept
+free text, and never submit a default on timeout. If the turn ends before the
+user replies, the choice must remain visible and answerable after the turn
+ends. A notice that the question was delivered does not show that it stays
 answerable. Ask once. If the user reports lost options, restore the original
 question, options, and order in chat so a short reply still has the same meaning.
 
@@ -145,8 +146,9 @@ Timed continuation applies only under `after <positive duration>` (for
 example, `after 2 minutes`) or an equivalent user request to proceed after a
 stated wait. Before asking a timed question, read
 [references/timed-replies.md](references/timed-replies.md) and follow it. If
-the setting is invalid, the duration is unclear, or that file is unavailable,
-use `wait` without prompting for a duration.
+the setting is invalid or the duration is unclear, use `wait` without prompting
+for a duration. If that file cannot be read, briefly explain that the timed-reply
+instructions are unavailable and use `wait` without prompting for a duration.
 
 Silence is neither agreement nor approval. Accept a later answer as a revision
 and revisit affected decisions.

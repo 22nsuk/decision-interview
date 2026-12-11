@@ -14,7 +14,8 @@ if [ -z "$skill_target" ]; then
   printf 'Destination must not be empty.\n' >&2
   exit 2
 fi
-for skill_file in SKILL.md agents/openai.yaml; do
+skill_required_files=(SKILL.md agents/openai.yaml references/timed-replies.md)
+for skill_file in "${skill_required_files[@]}"; do
   if [ ! -f "$skill_source/$skill_file" ]; then
     printf 'Missing required source file: %s\n' "$skill_source/$skill_file" >&2
     exit 1
@@ -47,7 +48,7 @@ mkdir -p -- "$(dirname -- "$skill_target")"
 mkdir -- "$skill_target"
 skill_owns_target=1
 cp -R -- "$skill_source/." "$skill_target/"
-for skill_file in SKILL.md agents/openai.yaml; do
+for skill_file in "${skill_required_files[@]}"; do
   if [ ! -f "$skill_target/$skill_file" ] ||
       ! cmp -s -- "$skill_source/$skill_file" "$skill_target/$skill_file"; then
     printf 'Installed file verification failed: %s\n' "$skill_target/$skill_file" >&2
