@@ -133,7 +133,7 @@ for test_required in "${test_required_files[@]}"; do
       export -f cp
       expect_failure bash "$test_installer" "$test_root/invalid-result"
     )
-    grep -Fq "Installed file verification failed: $test_required" "$test_root/failure.log" ||
+    grep -Fq "Installed file verification failed: $test_root/invalid-result/$test_required" "$test_root/failure.log" ||
       fail "wrong diagnostic for $test_fault copied file: $test_required"
     assert_absent "$test_root/invalid-result"
   done
