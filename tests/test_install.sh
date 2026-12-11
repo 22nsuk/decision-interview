@@ -74,10 +74,12 @@ expect_failure bash "$test_installer" ''
 printf 'PASS: existing directories, files, live/dangling links, and empty destination rejected\n'
 
 test_required_files=(SKILL.md agents/openai.yaml references/timed-replies.md)
+# The installer reports its source by physical path, which differs behind a symlinked temp directory.
+test_source_physical="$(CDPATH= cd -- "$test_source" && pwd -P)"
 for test_required in "${test_required_files[@]}"; do
   mv "$test_source/$test_required" "$test_root/saved-required-file"
   expect_failure bash "$test_installer" "$test_root/missing-source-parent/skill"
-  grep -Fq "Missing required source file: $test_source/$test_required" "$test_root/failure.log" ||
+  grep -Fq "Missing required source file: $test_source_physical/$test_required" "$test_root/failure.log" ||
     fail "wrong diagnostic for missing source: $test_required"
   assert_absent "$test_root/missing-source-parent"
   mv "$test_root/saved-required-file" "$test_source/$test_required"
