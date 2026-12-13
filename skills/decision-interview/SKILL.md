@@ -1,12 +1,7 @@
 ---
 name: decision-interview
 description: >-
-  Clarify a vague idea or pressure-test a plan through a focused, user-requested
-  interview. Use when the user asks to review a plan through questions, asks to
-  be interviewed or for a Socratic or grilling session, or invokes
-  decision-interview to work through consequential choices. Do not turn an ordinary implementation request,
-  factual question, code review, or fully specified edit into an interview.
-  A vague request alone is not permission to start an extended interview.
+  Clarify goals or test plans in a requested interview; not for routine edits or code reviews.
 metadata:
   version: "2026.12.12.1"
 ---
