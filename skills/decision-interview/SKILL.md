@@ -103,9 +103,11 @@ question, options, and order in chat so a short reply still has the same meaning
 
 When the user rejects a question's focus or the premise its options share, do
 not reoffer the options that are left. Restate the goal as you now understand
-it, reopen an earlier goal that the reply changes, and ask one open question in
-the user's terms before offering options again. Declining one option or
-correcting a detail is not such a rejection; keep the goal and continue.
+it and reopen an earlier goal that the reply changes. If consequential
+uncertainty about the new goal remains, ask one open question in the user's
+terms before offering options again. If the same reply settles the goal and
+names what to compare or decide next, go straight to that. Declining one option
+or correcting a detail is not such a rejection; keep the goal and continue.
 
 Map short answers to the options shown. If the user wants elements of several
 options, record which outcomes they want to keep. Treat a mechanism you invent
@@ -242,6 +244,10 @@ Constraints / observable acceptance criteria:
 Open or deferred items: impact; evidence or decision needed
 Next action / existing permission:
 ```
+
+If the user asks for only part of this, such as the decisions, give only that
+part and leave out next steps. Add an open item only when the decision would
+mislead without it.
 
 Check this handoff against the answers, especially precise conditions and revised
 decisions. Reuse an existing spec or record when a write to it is already in scope;
