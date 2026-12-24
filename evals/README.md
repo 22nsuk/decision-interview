@@ -210,11 +210,13 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **32 scenarios**. The reply-policy
+review on 2026-11-22. The suite now contains **35 scenarios**. The reply-policy
 cases cover an installation default, a default from the user's instruction file,
 a question-specific fallback and its dependent follow-up, an early reply, a
 host without a timed reply channel, and an unavailable timed-reply reference. Two fictional cases exercise goal discovery
-beyond the supplied notes and recovery of lost options. Three activation-positive
+beyond the supplied notes and recovery of lost options. Three more
+separate an unclear redirection, a redirection that already names the next
+comparison, and declining a single option. Three activation-positive
 cases cover a plan review through questions, a request to be interviewed, and a
 Socratic request.
 Passing repository checks establish the structure of these cases. Behavioral
@@ -238,8 +240,36 @@ Revision `2026.12.12.1` moved the timed-reply procedure to a reference file,
 described choice UIs in host-neutral terms, and stated repeated rules once.
 It also checks the reference during installation and discloses an unavailable
 reference when timed continuation was requested.
-No behavioral trial has run on that revision. The trials below describe earlier
-revisions of `SKILL.md`.
+No behavioral trial was recorded for that revision before `2026.12.25.1`, whose
+trial below uses it as the baseline. The 2026-11-22 to 2026-12-01 trials describe
+earlier revisions of `SKILL.md`.
+
+Revision `2026.12.25.1` handles a rejected question focus and a request for only
+part of the handoff. Its trials ran on Claude Code with Opus 5.6. The counts below are for
+single behaviors, not whole cases.
+
+- The [first comparison](results/2026-12-25-claude-code-redirected-focus.json) ran an
+  earlier draft against the previous release. In `redirected-focus`, both dropped
+  the rejected options in 3 of 3 attempts. The release then opened a new menu in
+  all three; the draft asked an open question in all three. In
+  `declined-single-option`, both continued the comparison in 2 of 2, but all four
+  closing replies added next steps after a decisions-only request. Those four
+  judgments were first recorded as passes and are corrected in the record.
+- The [follow-up](results/2026-12-25-claude-code-redirection-follow-up.json) ran the
+  final redirection rule. In `redirected-with-next-choice`, the draft compared at once but
+  closed with an extra open question in 3 of 3 attempts and added next steps to
+  the decisions-only summary in 2 of 3. The final rule asked which option to
+  choose and added no next steps in 3 of 3. It kept the open question in
+  `redirected-focus` in 3 of 3 and met every property of `declined-single-option`
+  in 2 of 2. Both versions met every property of `restore-missing-options` in 2 of 2.
+- The [partial-handoff trial](results/2026-12-25-claude-code-partial-handoff.json)
+  followed a later edit to that sentence only. The final text met every property
+  of `declined-single-option` in 2 of 2. Two variants asked for only the next
+  steps or only the open items; the text before and after the edit gave the
+  requested part in 2 of 2 attempts each. The edit removes an ambiguity in the
+  text and showed no behavioral difference.
+
+The attempts are few, the revision's author judged them, and Codex was not tested.
 
 **2026-11-22 native run: one attempt, no completed responses or scored cases.**
 The [2026-11-22 Codex attempt](results/2026-11-22-native-codex.json) exited during

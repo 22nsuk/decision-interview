@@ -3,7 +3,7 @@ name: decision-interview
 description: >-
   Clarify goals or test plans in a requested interview; not for routine edits or code reviews.
 metadata:
-  version: "2026.12.12.1"
+  version: "2026.12.25.1"
 ---
 
 # Decision Interview
@@ -100,6 +100,14 @@ user replies, the choice must remain visible and answerable after the turn
 ends. A notice that the question was delivered does not show that it stays
 answerable. Ask once. If the user reports lost options, restore the original
 question, options, and order in chat so a short reply still has the same meaning.
+
+When the user rejects a question's focus or the premise its options share, do
+not reoffer the options that are left. Restate the goal as you now understand
+it and reopen an earlier goal that the reply changes. If consequential
+uncertainty about the new goal remains, ask one open question in the user's
+terms before offering options again. If the same reply settles the goal and
+names what to compare or decide next, go straight to that. Declining one option
+or correcting a detail is not such a rejection; keep the goal and continue.
 
 Map short answers to the options shown. If the user wants elements of several
 options, record which outcomes they want to keep. Treat a mechanism you invent
@@ -236,6 +244,10 @@ Constraints / observable acceptance criteria:
 Open or deferred items: impact; evidence or decision needed
 Next action / existing permission:
 ```
+
+If the user requests only part of the handoff, provide that part. Omit
+unrequested next steps and other sections, except open items needed to avoid a
+misleading answer.
 
 Check this handoff against the answers, especially precise conditions and revised
 decisions. Reuse an existing spec or record when a write to it is already in scope;
