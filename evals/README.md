@@ -244,8 +244,8 @@ No behavioral trial was recorded for that revision before `2026.12.25.1`, whose
 trial below uses it as the baseline. The 2026-11-22 to 2026-12-01 trials describe
 earlier revisions of `SKILL.md`.
 
-Revision `2026.12.25.1` handles a rejected question focus and a decisions-only
-request. Its trials ran on Claude Code with Opus 5.6. The counts below are for
+Revision `2026.12.25.1` handles a rejected question focus and a request for only
+part of the handoff. Its trials ran on Claude Code with Opus 5.6. The counts below are for
 single behaviors, not whole cases.
 
 - The [first comparison](results/2026-12-25-claude-code-redirected-focus.json) ran an
@@ -256,12 +256,18 @@ single behaviors, not whole cases.
   closing replies added next steps after a decisions-only request. Those four
   judgments were first recorded as passes and are corrected in the record.
 - The [follow-up](results/2026-12-25-claude-code-redirection-follow-up.json) ran the
-  final wording. In `redirected-with-next-choice`, the draft compared at once but
+  final redirection rule. In `redirected-with-next-choice`, the draft compared at once but
   closed with an extra open question in 3 of 3 attempts and added next steps to
-  the decisions-only summary in 2 of 3. The final wording asked which option to
+  the decisions-only summary in 2 of 3. The final rule asked which option to
   choose and added no next steps in 3 of 3. It kept the open question in
   `redirected-focus` in 3 of 3 and met every property of `declined-single-option`
   in 2 of 2. Both versions met every property of `restore-missing-options` in 2 of 2.
+- The [partial-handoff trial](results/2026-12-25-claude-code-partial-handoff.json)
+  followed a later edit to that sentence only. The final text met every property
+  of `declined-single-option` in 2 of 2. Two variants asked for only the next
+  steps or only the open items; the text before and after the edit gave the
+  requested part in 2 of 2 attempts each. The edit removes an ambiguity in the
+  text and showed no behavioral difference.
 
 The attempts are few, the revision's author judged them, and Codex was not tested.
 

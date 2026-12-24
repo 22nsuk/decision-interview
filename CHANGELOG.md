@@ -5,19 +5,20 @@
 - When the user rejects a question's focus or the premise its options share, restate the goal and do not reoffer the options that are left. Ask one open question first only while consequential uncertainty about the new goal remains.
 - If the same reply settles the goal and names what to compare or decide next, go straight to that.
 - Keep the goal and continue the comparison when the user only declines one option or corrects a detail.
-- When the user asks for only part of the handoff, such as the decisions, give that part without next steps.
+- When the user requests only part of the handoff, such as the decisions or the next steps, provide that part. Omit unrequested sections, except open items needed to avoid a misleading answer.
 - Add three fictional scenarios covering an unclear redirection, a redirection that already names the next comparison, and a single declined option, bringing the suite to 35.
 
 ### Validation scope
 
-Trials ran on Claude Code with Opus 5.6. Counts are per behavior, not whole cases.
+Trials ran on Claude Code with Opus 5.6. Counts are per behavior, not whole cases. The redirection counts come from the wording just before the final edit to the partial-handoff sentence; the redirection rule did not change after them.
 
 - Unclear redirection: the previous release opened a new menu in 3 of 3 attempts; this revision asked an open question first in 3 of 3.
 - Redirection that names the next comparison: an earlier draft of this revision compared at once but closed with an extra open question in 3 of 3; this revision compared and asked which to choose in 3 of 3.
 - Single declined option: the previous release, the draft and this revision each continued the comparison in 2 of 2.
-- Decisions-only request in that case: the previous release and the draft added next steps in 2 of 2 attempts each; this revision added none in 2 of 2.
+- Decisions-only request in that case: the previous release and the draft added next steps in 2 of 2 attempts each; this revision added none in 2 of 2, before and after that edit.
+- Next-steps-only and open-items-only requests: the wording before and after that edit each gave the requested part in 2 of 2 attempts per request. The edit removes an ambiguity; no behavioral difference was observed.
 
-See the [first](evals/results/2026-12-25-claude-code-redirected-focus.json) and [follow-up](evals/results/2026-12-25-claude-code-redirection-follow-up.json) records for the limits. Codex was not tested.
+See the [first](evals/results/2026-12-25-claude-code-redirected-focus.json), [follow-up](evals/results/2026-12-25-claude-code-redirection-follow-up.json), and [partial-handoff](evals/results/2026-12-25-claude-code-partial-handoff.json) records for the limits. Codex was not tested.
 
 ## 2026.12.12.1 — Shorter skill body, host-neutral choices, and a version marker
 
