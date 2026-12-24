@@ -160,6 +160,22 @@ remove a pre-existing destination or one claimed first by another installation p
 If cleanup fails or the process is forcibly terminated, inspect any remaining path before retrying.
 Parent directories are retained. Host settings, caller variables, and the current directory are unchanged.
 
+### Plugin — claude.ai / Claude Code
+
+The repository is also a marketplace that holds one plugin. Use it instead of copying the folder to receive changes from `main`.
+
+- **claude.ai**: On the [plugins page](https://claude.ai/customize/plugins), select **Add → Add marketplace**, enter `22nsuk/decision-interview`, and add the plugin. Turn on **Sync automatically** for the marketplace to receive changes without further steps, or use **Check for updates**.
+- **Claude Code**: Install it with the commands below. A plugin added to your claude.ai account also syncs to Claude Code signed in to the same account, so use only one of the two.
+
+```text
+/plugin marketplace add 22nsuk/decision-interview
+/plugin install decision-interview@decision-interview
+```
+
+Invoke the plugin's skill directly with `/decision-interview:decision-interview`.
+Remove an earlier upload or copied folder so the skill does not appear twice.
+The plugin declares no `version`, so it updates with each commit. Use `metadata.version` to identify the skill revision.
+
 ### After copying and when updating
 
 - Confirm the installed layout: `SKILL.md`, `agents/openai.yaml`, and `references/timed-replies.md` at those relative paths under the destination, without an extra nested skill directory.

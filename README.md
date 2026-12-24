@@ -152,6 +152,22 @@ Claude Code는 대신 `& .\scripts\install.ps1 -Destination (Join-Path $HOME ".c
 정리에 실패했거나 프로세스가 강제 종료되었다면 남은 경로를 확인한 뒤 재시도합니다. 부모 폴더는 정리 대상에 포함하지 않습니다.
 호스트 설정과 호출자의 변수·현재 작업 폴더는 변경하지 않습니다.
 
+### 플러그인 — claude.ai / Claude Code
+
+저장소 자체가 플러그인 하나를 담은 마켓플레이스입니다. 폴더 복사 대신 이 방법을 쓰면 `main`의 변경을 받을 수 있습니다.
+
+- **claude.ai**: [플러그인 페이지](https://claude.ai/customize/plugins)의 **Add → Add marketplace**에 `22nsuk/decision-interview`를 입력하고 플러그인을 추가합니다. 마켓플레이스의 **Sync automatically**를 켜면 변경이 자동으로 반영됩니다. 끄고 쓸 때는 **Check for updates**로 받습니다.
+- **Claude Code**: 아래 명령으로 설치합니다. claude.ai 계정에 추가한 플러그인은 같은 계정으로 로그인한 Claude Code에도 동기화되므로 둘 중 하나만 사용합니다.
+
+```text
+/plugin marketplace add 22nsuk/decision-interview
+/plugin install decision-interview@decision-interview
+```
+
+플러그인으로 설치하면 `/decision-interview:decision-interview`로 직접 호출합니다.
+같은 스킬이 두 번 나타나지 않도록 이전에 올린 스킬이나 복사한 폴더는 제거합니다.
+플러그인 선언에는 `version`을 넣지 않아 커밋 단위로 갱신됩니다. 스킬 본문의 개정은 `metadata.version`으로 확인합니다.
+
 ### 복사 후 확인과 업데이트
 
 - 목적지를 기준으로 `SKILL.md`, `agents/openai.yaml`, `references/timed-replies.md`가 각각 해당 상대 경로에 있으며 스킬 폴더가 이중으로 중첩되지 않았는지 확인합니다.
