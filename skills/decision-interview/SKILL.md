@@ -245,9 +245,9 @@ Open or deferred items: impact; evidence or decision needed
 Next action / existing permission:
 ```
 
-If the user asks for only part of this, such as the decisions, give only that
-part and leave out next steps. Add an open item only when the decision would
-mislead without it.
+If the user requests only part of the handoff, provide that part. Omit
+unrequested next steps and other sections, except open items needed to avoid a
+misleading answer.
 
 Check this handoff against the answers, especially precise conditions and revised
 decisions. Reuse an existing spec or record when a write to it is already in scope;
