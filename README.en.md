@@ -12,7 +12,7 @@ It preserves agreed conditions and closes with decisions, open questions, and a 
 - Check the conversation and supplied evidence before asking; separate discoverable facts from human choices.
 - Keep pending topics and relevant dependencies in a short, visible conversation recap, normally asking one question at a time.
 - When the improvement goal is open, first ask what should change. Use the supplied material as context. If the user already gave the goal, move directly to the next decision.
-- If the user rejects a question's focus, do not reoffer the remaining options. Restate the goal and ask an open question first. If they only drop one option, keep comparing the rest.
+- If the user rejects a question's focus, do not reoffer the remaining options. Restate the goal, and ask an open question first if the new goal is still unclear. If they also name what to compare next, go straight to it. If they only drop one option, keep comparing the rest.
 - Compare options in the same situation, showing the action, its consequence, and the cost of choosing it. Accept combinations.
 - By default, leave the question and every option in the closing chat message. Use a host choice UI only when it is known to stay visible and answerable until the user replies, accept free text, and never submit a default on timeout. If the turn ends before the reply, the choice must remain visible and answerable after the turn ends. If the user loses the options, restore them in their original order.
 - Separate decisions, verified facts, proposals, and uncertainty; preserve exact quantities, exclusions, exceptions, and ordering.
@@ -251,7 +251,7 @@ Pushes and pull requests check local documentation links. External links run onl
 Actions **Run workflow** (`workflow_dispatch`), so external outages or rate limits cannot
 fail ordinary commit CI. A manually requested external-link check still fails on broken links.
 
-The [evaluation guide](evals/README.md), [34 cases](evals/cases.json), and
+The [evaluation guide](evals/README.md), [35 cases](evals/cases.json), and
 [JSON Schema](evals/cases.schema.json) are outside the installed skill.
 CI does not converse with models or test natural-language activation.
 Actual routing, retention, and question quality need recorded host trials.

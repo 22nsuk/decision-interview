@@ -2,13 +2,22 @@
 
 ## 2026.12.25.1 — Return to an open question after a redirection
 
-- When the user rejects a question's focus or the premise its options share, restate the goal and ask one open question before offering options again. Do not reoffer the options that are left.
+- When the user rejects a question's focus or the premise its options share, restate the goal and do not reoffer the options that are left. Ask one open question first only while consequential uncertainty about the new goal remains.
+- If the same reply settles the goal and names what to compare or decide next, go straight to that.
 - Keep the goal and continue the comparison when the user only declines one option or corrects a detail.
-- Add one fictional scenario for each side of that boundary, bringing the suite to 34.
+- When the user asks for only part of the handoff, such as the decisions, give that part without next steps.
+- Add three fictional scenarios covering an unclear redirection, a redirection that already names the next comparison, and a single declined option, bringing the suite to 35.
 
 ### Validation scope
 
-On Claude Code with Opus 5.6, the previous revision answered the redirection with a new menu in 3 of 3 attempts, and this revision asked an open question in 3 of 3. Both revisions continued the comparison after a single declined option in 2 of 2 attempts. See the [trial record](evals/results/2026-12-25-claude-code-redirected-focus.json) for its limits. Codex was not tested.
+Trials ran on Claude Code with Opus 5.6. Counts are per behavior, not whole cases.
+
+- Unclear redirection: the previous release opened a new menu in 3 of 3 attempts; this revision asked an open question first in 3 of 3.
+- Redirection that names the next comparison: an earlier draft of this revision compared at once but closed with an extra open question in 3 of 3; this revision compared and asked which to choose in 3 of 3.
+- Single declined option: the previous release, the draft and this revision each continued the comparison in 2 of 2.
+- Decisions-only request in that case: the previous release and the draft added next steps in 2 of 2 attempts each; this revision added none in 2 of 2.
+
+See the [first](evals/results/2026-12-25-claude-code-redirected-focus.json) and [follow-up](evals/results/2026-12-25-claude-code-redirection-follow-up.json) records for the limits. Codex was not tested.
 
 ## 2026.12.12.1 — Shorter skill body, host-neutral choices, and a version marker
 

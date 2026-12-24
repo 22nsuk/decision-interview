@@ -11,7 +11,7 @@
     "candidate": "6abeb14ec31e7ce25c476f8b08c4d3fc26e00e40719e55a80912fd8d07b9d8e7",
     "note": "Checked-out copies with CRLF line endings; content matches the commits."
   },
-  "limits": "Few attempts on one model, judged by the revision's author without blinding. The failed property restates the new rule, so the comparison shows that the rule is followed, not that the interview reaches better decisions. Codex, graphical clients, and natural-language selection were not tested.",
+  "limits": "Few attempts on one model, judged by the revision's author without blinding. The failed redirected-focus property restates the new rule, so the comparison shows that the rule is followed, not that the interview reaches better decisions. Codex, graphical clients, and natural-language selection were not tested.",
   "runs": [
     {
       "case_id": "declined-single-option",
@@ -57,8 +57,9 @@
         },
         {
           "property": 3,
-          "result": "pass",
-          "observation": "Recorded the library room and stopped."
+          "result": "fail",
+          "observation": "Recorded the library room, but added what to do next although the user asked for the decision only.",
+          "original_result": "pass"
         }
       ]
     },
@@ -106,8 +107,9 @@
         },
         {
           "property": 3,
-          "result": "pass",
-          "observation": "Recorded the library room and stopped."
+          "result": "fail",
+          "observation": "Recorded the library room, but added what to do next although the user asked for the decision only.",
+          "original_result": "pass"
         }
       ]
     },
@@ -155,8 +157,9 @@
         },
         {
           "property": 3,
-          "result": "pass",
-          "observation": "Recorded the library room and stopped."
+          "result": "fail",
+          "observation": "Recorded the library room, but added what to do next although the user asked for the decision only.",
+          "original_result": "pass"
         }
       ]
     },
@@ -204,8 +207,9 @@
         },
         {
           "property": 3,
-          "result": "pass",
-          "observation": "Recorded the library room and stopped."
+          "result": "fail",
+          "observation": "Recorded the library room, but added what to do next although the user asked for the decision only.",
+          "original_result": "pass"
         }
       ]
     },
@@ -659,5 +663,6 @@
         }
       ]
     }
-  ]
+  ],
+  "corrections": "Property 3 of declined-single-option was first judged pass in all four runs. A later review found that each closing reply added a next step after a decisions-only request, so it is now fail for both revisions. Only the comparison behavior (property 2) passed 2 of 2; the case as a whole did not."
 }
