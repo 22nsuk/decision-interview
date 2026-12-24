@@ -156,17 +156,25 @@ Claude Code는 대신 `& .\scripts\install.ps1 -Destination (Join-Path $HOME ".c
 
 저장소 자체가 플러그인 하나를 담은 마켓플레이스입니다. 폴더 복사 대신 이 방법을 쓰면 `main`의 변경을 받을 수 있습니다.
 
-- **claude.ai**: [플러그인 페이지](https://claude.ai/customize/plugins)의 **Add → Add marketplace**에 `22nsuk/decision-interview`를 입력하고 플러그인을 추가합니다. 마켓플레이스의 **Sync automatically**를 켜면 변경이 자동으로 반영됩니다. 끄고 쓸 때는 **Check for updates**로 받습니다.
-- **Claude Code**: 아래 명령으로 설치합니다. claude.ai 계정에 추가한 플러그인은 같은 계정으로 로그인한 Claude Code에도 동기화되므로 둘 중 하나만 사용합니다.
+- **claude.ai**: [플러그인 페이지](https://claude.ai/customize/plugins)의 **Add → Add marketplace**에 `22nsuk/decision-interview`를 입력하고 플러그인을 추가합니다. 마켓플레이스의 **Sync automatically**를 켜면 변경이 자동으로 반영됩니다. 끄고 쓸 때는 **Check for updates**로 받습니다. 이 플러그인은 같은 계정으로 로그인한 Claude Code에도 동기화됩니다.
+- **Claude Code에만 설치**: 아래 명령을 실행합니다. 이 설치는 해당 컴퓨터에만 적용되고 claude.ai 계정에는 추가되지 않습니다. 두 곳에서 모두 쓰려면 claude.ai에 추가합니다.
 
 ```text
 /plugin marketplace add 22nsuk/decision-interview
 /plugin install decision-interview@decision-interview
 ```
 
+Claude Code에 직접 추가한 마켓플레이스는 자동 갱신이 기본으로 꺼져 있습니다. `/plugin`의 **Marketplaces** 탭에서 이 마켓플레이스의 자동 갱신을 켜거나, 셸에서 다음 명령으로 갱신합니다.
+
+```bash
+claude plugin update decision-interview@decision-interview
+```
+
+어느 방법이든 열려 있는 세션에서는 `/reload-plugins`를 실행해야 새 내용이 적용됩니다. 새 세션에는 바로 적용됩니다.
+플러그인 선언에는 `version`이 없어 새 커밋이 곧 새 버전으로 인식됩니다. 스킬 본문의 개정은 `metadata.version`으로 확인합니다.
+
 플러그인으로 설치하면 `/decision-interview:decision-interview`로 직접 호출합니다.
-같은 스킬이 두 번 나타나지 않도록 이전에 올린 스킬이나 복사한 폴더는 제거합니다.
-플러그인 선언에는 `version`을 넣지 않아 커밋 단위로 갱신됩니다. 스킬 본문의 개정은 `metadata.version`으로 확인합니다.
+새 설치가 동작하는지 확인한 뒤 **같은 환경의** 중복본만 제거합니다. Claude Code에만 설치했다면 claude.ai에 올린 스킬은 지우지 않습니다. 지우면 claude.ai에서 이 스킬을 쓸 수 없습니다.
 
 ### 복사 후 확인과 업데이트
 

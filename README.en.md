@@ -164,17 +164,25 @@ Parent directories are retained. Host settings, caller variables, and the curren
 
 The repository is also a marketplace that holds one plugin. Use it instead of copying the folder to receive changes from `main`.
 
-- **claude.ai**: On the [plugins page](https://claude.ai/customize/plugins), select **Add → Add marketplace**, enter `22nsuk/decision-interview`, and add the plugin. Turn on **Sync automatically** for the marketplace to receive changes without further steps, or use **Check for updates**.
-- **Claude Code**: Install it with the commands below. A plugin added to your claude.ai account also syncs to Claude Code signed in to the same account, so use only one of the two.
+- **claude.ai**: On the [plugins page](https://claude.ai/customize/plugins), select **Add → Add marketplace**, enter `22nsuk/decision-interview`, and add the plugin. Turn on **Sync automatically** for the marketplace to receive changes without further steps, or use **Check for updates**. The plugin also syncs to Claude Code signed in to the same account.
+- **Claude Code only**: Run the commands below. This install stays on that computer and is not added to your claude.ai account. To use the plugin in both, add it on claude.ai.
 
 ```text
 /plugin marketplace add 22nsuk/decision-interview
 /plugin install decision-interview@decision-interview
 ```
 
+Auto-update is off by default for a marketplace you add in Claude Code. Turn it on for this marketplace in the **Marketplaces** tab of `/plugin`, or update from your shell:
+
+```bash
+claude plugin update decision-interview@decision-interview
+```
+
+Either way, run `/reload-plugins` to apply the update in an open session. New sessions load it directly.
+The plugin declares no `version`, so each new commit counts as a new version. Use `metadata.version` to identify the skill revision.
+
 Invoke the plugin's skill directly with `/decision-interview:decision-interview`.
-Remove an earlier upload or copied folder so the skill does not appear twice.
-The plugin declares no `version`, so it updates with each commit. Use `metadata.version` to identify the skill revision.
+After confirming that the new install works, remove only the duplicate **in the same environment**. If you installed it only in Claude Code, keep the skill you uploaded to claude.ai; deleting it removes the skill there.
 
 ### After copying and when updating
 
