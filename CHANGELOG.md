@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.25.1 — Return to an open question after a redirection
+
+- When the user rejects a question's focus or the premise its options share, restate the goal and ask one open question before offering options again. Do not reoffer the options that are left.
+- Keep the goal and continue the comparison when the user only declines one option or corrects a detail.
+- Add one fictional scenario for each side of that boundary, bringing the suite to 34.
+
+### Validation scope
+
+On Claude Code with Opus 5.6, the previous revision answered the redirection with a new menu in 3 of 3 attempts, and this revision asked an open question in 3 of 3. Both revisions continued the comparison after a single declined option in 2 of 2 attempts. See the [trial record](evals/results/2026-12-25-claude-code-redirected-focus.json) for its limits. Codex was not tested.
+
 ## 2026.12.12.1 — Shorter skill body, host-neutral choices, and a version marker
 
 - Move the timed-reply procedure from `SKILL.md` to `references/timed-replies.md`. The default `wait` policy, the rule for overriding it, and the fallback to `wait` stay in `SKILL.md`.

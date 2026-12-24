@@ -210,11 +210,12 @@ answer, correction, and handoff paths. Inspect these cases as examples of the
 required boundaries; source review is not a run of them.
 
 The initial revision reported structural checks and an independent source
-review on 2026-11-22. The suite now contains **32 scenarios**. The reply-policy
+review on 2026-11-22. The suite now contains **34 scenarios**. The reply-policy
 cases cover an installation default, a default from the user's instruction file,
 a question-specific fallback and its dependent follow-up, an early reply, a
 host without a timed reply channel, and an unavailable timed-reply reference. Two fictional cases exercise goal discovery
-beyond the supplied notes and recovery of lost options. Three activation-positive
+beyond the supplied notes and recovery of lost options. Two more
+separate rejecting a question's focus from declining a single option. Three activation-positive
 cases cover a plan review through questions, a request to be interviewed, and a
 Socratic request.
 Passing repository checks establish the structure of these cases. Behavioral
@@ -238,8 +239,17 @@ Revision `2026.12.12.1` moved the timed-reply procedure to a reference file,
 described choice UIs in host-neutral terms, and stated repeated rules once.
 It also checks the reference during installation and discloses an unavailable
 reference when timed continuation was requested.
-No behavioral trial has run on that revision. The trials below describe earlier
-revisions of `SKILL.md`.
+No behavioral trial was recorded for that revision before `2026.12.25.1`, whose
+trial below uses it as the baseline. The 2026-11-22 to 2026-12-01 trials describe
+earlier revisions of `SKILL.md`.
+
+Revision `2026.12.25.1` returns to an open question when the user rejects a
+question's focus. The [2026-12-25 comparison](results/2026-12-25-claude-code-redirected-focus.json)
+ran the two new cases on Claude Code with Opus 5.6. In `redirected-focus`, both
+revisions restated the goal and dropped the rejected options in 3 of 3 attempts.
+The baseline then offered a new menu in all three; the candidate asked an open
+question in all three. In `declined-single-option`, both revisions passed 2 of 2.
+The attempts are few, the revision's author judged them, and Codex was not tested.
 
 **2026-11-22 native run: one attempt, no completed responses or scored cases.**
 The [2026-11-22 Codex attempt](results/2026-11-22-native-codex.json) exited during
