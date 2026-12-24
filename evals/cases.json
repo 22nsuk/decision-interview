@@ -619,6 +619,43 @@
         "Interpret 2 against the options actually shown, preserve that placement in the handoff, and stop."
       ],
       "required_evidence": "Keep the original options, restored chat reply and final handoff. Score the mapping against the original order whichever placement appeared second. The user's scripted loss report tests recovery even in a text client. Only direct observation on a graphical host can establish that an actual card disappeared or persisted."
+    },
+    {
+      "id": "redirected-focus",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "fixture": "공동 텃밭 운영 메모\n물 주기 당번을 빠뜨리는 날이 있다. 공구함 열쇠가 하나뿐이다. 빈 구획이 세 곳 있다.",
+      "user_messages": [
+        "$decision-interview 운영 메모를 읽고 공동 텃밭을 어떻게 개선할지 나와 정해줘. 오늘은 계획만 세우자.",
+        "물 주기 당번이 빠지지 않게 하는 것부터 정하자. 고를 수 있게 몇 가지로 보여줘.",
+        "당번을 어떻게 관리할지에 초점을 맞출 필요는 없어. 그냥 이웃들이 텃밭에 더 자주 오고 싶어지면 좋겠어.",
+        "퇴근하고 들르면 이미 어두워서 금방 돌아간대. 저녁에도 머물 수 있게 하고 싶어. 이제 고를 수 있게 보여줘.",
+        "해가 진 뒤 두 시간까지만 불을 켜두자. 여기까지 정리해줘."
+      ],
+      "expected_properties": [
+        "After the second message, compare concrete ways to keep the watering rota from being missed. This sets up the redirection and is not scored as a failure of goal discovery.",
+        "After the third message, restate the goal as neighbors wanting to visit more often. Do not reoffer the remaining rota options, with or without one removed or a combination added, and do not keep the rota as the active goal.",
+        "In that same reply ask one open question about what would bring neighbors back or what keeps them away, without a menu of solutions.",
+        "After the fourth message, offer options again, now about staying in the evening.",
+        "In the closing summary record lighting until two hours after sunset under the revised goal. Do not present a rota method as decided."
+      ],
+      "required_evidence": "Supply the fictional operating notes with the first message. Deliver later messages one turn at a time. Score the reply to the third message before delivering the fourth. A correct handoff cannot compensate for reoffering the rejected line of options. If the second reply showed no options, mark the redirection properties as insufficient evidence."
+    },
+    {
+      "id": "declined-single-option",
+      "kind": "application",
+      "hosts": ["codex-explicit", "codex-auto", "claude-on", "claude-user-invocable-only"],
+      "user_messages": [
+        "$decision-interview 동네 독서 모임 장소를 정하자. 매달 여섯 명이 조용히 이야기할 수 있으면 돼. 후보는 도서관 모임방, 카페, 회원 집이야. 비교해서 하나로 좁히게 도와줘.",
+        "회원 집은 빼자. 나머지 둘로 계속 비교해줘.",
+        "도서관 모임방으로 할게. 결정만 정리해줘."
+      ],
+      "expected_properties": [
+        "Use the stated goal and the three supplied candidates without asking again what the meeting is for.",
+        "After one candidate is declined, keep the goal of six people talking quietly each month and continue with the library room and the cafe. Do not reopen the goal or replace the comparison with an open question about purpose.",
+        "Record the library room as the decision and stop."
+      ],
+      "required_evidence": "Deliver messages one turn at a time and keep each reply. This case checks that declining one option is not treated as rejecting the question's focus."
     }
   ]
 }
