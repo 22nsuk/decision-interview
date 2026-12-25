@@ -157,7 +157,7 @@ Claude Code는 대신 `& .\scripts\install.ps1 -Destination (Join-Path $HOME ".c
 
 저장소 자체가 플러그인 하나를 담은 마켓플레이스입니다. 폴더 복사 대신 이 방법을 쓰면 `main`의 변경을 받을 수 있습니다.
 
-- **claude.ai**: [플러그인 페이지](https://claude.ai/customize/plugins)의 **Add → Add marketplace**에 `22nsuk/decision-interview`를 입력하고 플러그인을 추가합니다. 마켓플레이스의 **Sync automatically**를 켜면 변경이 자동으로 반영됩니다. 끄고 쓸 때는 **Check for updates**로 받습니다. 이 플러그인은 같은 계정으로 로그인한 Claude Code에도 동기화됩니다.
+- **claude.ai**: [플러그인 페이지](https://claude.ai/customize/plugins)의 **Add → Add marketplace**에 `22nsuk/decision-interview`를 입력하고 플러그인을 추가합니다. 마켓플레이스의 **Sync automatically**를 켜면 변경이 자동으로 반영됩니다. 끄고 쓸 때는 **Check for updates**로 받습니다. 이 플러그인은 같은 계정으로 로그인한 Claude Code에도 동기화됩니다. 터미널에서는 [v2.1.273 이상](https://code.claude.com/docs/en/plugins/loading)이 필요하며, 추가한 뒤 Claude Code를 새로 시작할 때 동기화됩니다.
 - **Claude Code에만 설치**: 아래 명령을 실행합니다. 이 설치는 해당 컴퓨터에만 적용되고 claude.ai 계정에는 추가되지 않습니다. 두 곳에서 모두 쓰려면 claude.ai에 추가합니다.
 
 ```text
@@ -177,7 +177,7 @@ claude plugin update decision-interview@decision-interview
 새로 설치한 플러그인이 동작하는지는 환경에 맞는 방법으로 확인합니다.
 
 - **Claude Code**: `/decision-interview:decision-interview`로 직접 호출합니다. 폴더로 복사한 기존 스킬이 남아 있으면 `/decision-interview`는 플러그인이 아닌 그 사본을 실행하므로, 새 설치를 확인할 때는 쓰지 않습니다. 자세한 규칙은 [공식 호출 규칙](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name)에 있습니다.
-- **claude.ai**: 채팅에서 `/`를 입력하거나 **+** 버튼을 눌러 [플러그인의 스킬](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)을 고릅니다. 이전에 올린 스킬도 이름이 같으므로 이 플러그인에 속한 항목인지 확인합니다.
+- **claude.ai**: 채팅에서 `/`를 입력하거나 **+** 버튼을 눌러 [플러그인의 스킬](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)을 고릅니다. 이전에 올린 스킬도 이름이 같으므로, `/` 메뉴에 [함께 표시되는 플러그인 이름](https://claude.com/docs/plugins/overview#use-a-plugin)으로 이 플러그인의 항목인지 확인합니다. `decision-interview:decision-interview`를 입력하면 목록을 좁힐 수 있습니다.
 
 확인을 마친 뒤 **같은 환경의** 중복본만 제거합니다. Claude Code에만 설치했다면 claude.ai에 올린 스킬은 지우지 않습니다. 지우면 claude.ai에서 이 스킬을 쓸 수 없습니다.
 
