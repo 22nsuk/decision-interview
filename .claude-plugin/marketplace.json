@@ -1,0 +1,13 @@
+{
+  "name": "decision-interview",
+  "description": "Clarify goals or test plans in a requested interview; not for routine edits or code reviews.",
+  "owner": {
+    "name": "22nsuk"
+  },
+  "plugins": [
+    {
+      "name": "decision-interview",
+      "source": "./"
+    }
+  ]
+}

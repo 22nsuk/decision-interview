@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Claude plugin marketplace
+
+- Declare the repository as a Claude plugin and a one-plugin marketplace, so claude.ai and Claude Code can receive updates from `main`. The skill package and its version are unchanged.
+
 ## 2026.12.25.1 — Return to an open question after a redirection
 
 - When the user rejects a question's focus or the premise its options share, restate the goal and do not reoffer the options that are left. Ask one open question first only while consequential uncertainty about the new goal remains.

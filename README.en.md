@@ -106,7 +106,8 @@ Stop the questions here. Summarize the key decisions and unresolved issues,
 including which next steps remain blocked.
 ```
 
-In Claude Code, replace the initial `$decision-interview` with `/decision-interview`.
+In Claude Code, replace the initial `$decision-interview` to match your install: `/decision-interview` for a copied skill folder, or `/decision-interview:decision-interview` for the plugin.
+In a claude.ai chat, type `/` or select the **+** button, choose the skill from the menu, and enter the rest of the prompt without the initial command.
 A command-free request such as “review my plan through questions” depends on a host configuration
 that permits natural-language selection. Installation alone does not prove selection.
 
@@ -159,6 +160,34 @@ only the incomplete installation or staging directory created by that invocation
 remove a pre-existing destination or one claimed first by another installation process.
 If cleanup fails or the process is forcibly terminated, inspect any remaining path before retrying.
 Parent directories are retained. Host settings, caller variables, and the current directory are unchanged.
+
+### Plugin — claude.ai / Claude Code
+
+The repository is also a marketplace that holds one plugin. Use it instead of copying the folder to receive changes from `main`.
+
+- **claude.ai**: On the [plugins page](https://claude.ai/customize/plugins), select **Add → Add marketplace**, enter `22nsuk/decision-interview`, and add the plugin. Turn on **Sync automatically** for the marketplace to receive changes without further steps, or use **Check for updates**. The plugin also syncs to Claude Code signed in to the same account. In a terminal, this requires [v2.1.273 or later](https://code.claude.com/docs/en/plugins/loading) and happens the next time you start Claude Code.
+- **Claude Code only**: Run the commands below. This install stays on that computer and is not added to your claude.ai account. To use the plugin in both, add it on claude.ai.
+
+```text
+/plugin marketplace add 22nsuk/decision-interview
+/plugin install decision-interview@decision-interview
+```
+
+Auto-update is off by default for a marketplace you add in Claude Code. Turn it on for this marketplace in the **Marketplaces** tab of `/plugin`, or update from your shell:
+
+```bash
+claude plugin update decision-interview@decision-interview
+```
+
+Either way, run `/reload-plugins` to apply the update in an open session. New sessions load it directly.
+The plugin declares no `version`, so each new commit counts as a new version. Use `metadata.version` to identify the skill revision.
+
+Confirm that the new plugin works in the way that fits your environment:
+
+- **Claude Code**: Invoke it with `/decision-interview:decision-interview`. If an earlier copied skill folder is still installed, `/decision-interview` runs that copy instead of the plugin, so do not use it to check the new install. See the [official command-name rules](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name).
+- **claude.ai**: In a chat, type `/` or select the **+** button and choose the [plugin's skill](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). A skill you uploaded earlier has the same name, so use the [plugin name shown in the `/` menu](https://claude.com/docs/plugins/overview#use-a-plugin) to check that the entry belongs to this plugin. Type `decision-interview:decision-interview` to narrow the list.
+
+After confirming, remove only the duplicate **in the same environment**. If you installed it only in Claude Code, keep the skill you uploaded to claude.ai; deleting it removes the skill there.
 
 ### After copying and when updating
 
