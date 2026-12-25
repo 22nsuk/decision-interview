@@ -106,7 +106,8 @@ Stop the questions here. Summarize the key decisions and unresolved issues,
 including which next steps remain blocked.
 ```
 
-In Claude Code, replace the initial `$decision-interview` with `/decision-interview`.
+In Claude Code, replace the initial `$decision-interview` to match your install: `/decision-interview` for a copied skill folder, or `/decision-interview:decision-interview` for the plugin.
+In a claude.ai chat, type `/` or select the **+** button, choose the skill from the menu, and enter the rest of the prompt without the initial command.
 A command-free request such as “review my plan through questions” depends on a host configuration
 that permits natural-language selection. Installation alone does not prove selection.
 
@@ -181,8 +182,12 @@ claude plugin update decision-interview@decision-interview
 Either way, run `/reload-plugins` to apply the update in an open session. New sessions load it directly.
 The plugin declares no `version`, so each new commit counts as a new version. Use `metadata.version` to identify the skill revision.
 
-Invoke the plugin's skill directly with `/decision-interview:decision-interview`.
-After confirming that the new install works, remove only the duplicate **in the same environment**. If you installed it only in Claude Code, keep the skill you uploaded to claude.ai; deleting it removes the skill there.
+Confirm that the new plugin works in the way that fits your environment:
+
+- **Claude Code**: Invoke it with `/decision-interview:decision-interview`. If an earlier copied skill folder is still installed, `/decision-interview` runs that copy instead of the plugin, so do not use it to check the new install. See the [official command-name rules](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name).
+- **claude.ai**: In a chat, type `/` or select the **+** button and choose the [plugin's skill](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). A skill you uploaded earlier has the same name, so check that the entry belongs to this plugin.
+
+After confirming, remove only the duplicate **in the same environment**. If you installed it only in Claude Code, keep the skill you uploaded to claude.ai; deleting it removes the skill there.
 
 ### After copying and when updating
 

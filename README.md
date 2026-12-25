@@ -102,7 +102,8 @@ UI 세부사항은 맡길게. 답을 모르면 보류할 수 있게 해줘.
 미해결 사항 때문에 어떤 다음 작업이 막히는지도 알려줘.
 ```
 
-Claude Code에서는 시작 명령의 `$decision-interview`를 `/decision-interview`로 바꿉니다.
+Claude Code에서는 시작 명령의 `$decision-interview`를 설치 방법에 맞게 바꿉니다. 스킬 폴더를 복사했다면 `/decision-interview`, 플러그인으로 설치했다면 `/decision-interview:decision-interview`를 씁니다.
+claude.ai 채팅에서는 `/`를 입력하거나 **+** 버튼을 눌러 메뉴에서 스킬을 고른 뒤, 시작 명령을 뺀 나머지 내용을 입력합니다.
 명령어 없는 “질문으로 내 계획을 검토해줘”는 **자연어 선택을 허용한 호스트 설정**에서 사용할 수 있습니다.
 설치만으로 모든 호스트가 이 요청에 스킬을 선택한다고 가정하지 않습니다.
 
@@ -173,8 +174,12 @@ claude plugin update decision-interview@decision-interview
 어느 방법이든 열려 있는 세션에서는 `/reload-plugins`를 실행해야 새 내용이 적용됩니다. 새 세션에는 바로 적용됩니다.
 플러그인 선언에는 `version`이 없어 새 커밋이 곧 새 버전으로 인식됩니다. 스킬 본문의 개정은 `metadata.version`으로 확인합니다.
 
-플러그인으로 설치하면 `/decision-interview:decision-interview`로 직접 호출합니다.
-새 설치가 동작하는지 확인한 뒤 **같은 환경의** 중복본만 제거합니다. Claude Code에만 설치했다면 claude.ai에 올린 스킬은 지우지 않습니다. 지우면 claude.ai에서 이 스킬을 쓸 수 없습니다.
+새로 설치한 플러그인이 동작하는지는 환경에 맞는 방법으로 확인합니다.
+
+- **Claude Code**: `/decision-interview:decision-interview`로 직접 호출합니다. 폴더로 복사한 기존 스킬이 남아 있으면 `/decision-interview`는 플러그인이 아닌 그 사본을 실행하므로, 새 설치를 확인할 때는 쓰지 않습니다. 자세한 규칙은 [공식 호출 규칙](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name)에 있습니다.
+- **claude.ai**: 채팅에서 `/`를 입력하거나 **+** 버튼을 눌러 [플러그인의 스킬](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)을 고릅니다. 이전에 올린 스킬도 이름이 같으므로 이 플러그인에 속한 항목인지 확인합니다.
+
+확인을 마친 뒤 **같은 환경의** 중복본만 제거합니다. Claude Code에만 설치했다면 claude.ai에 올린 스킬은 지우지 않습니다. 지우면 claude.ai에서 이 스킬을 쓸 수 없습니다.
 
 ### 복사 후 확인과 업데이트
 
